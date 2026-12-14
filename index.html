@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İyonlaşma Enerjisi Tablosu</title>
+<meta name="claude:search" content="Elementleri atom numarası yerine birinci iyonlaşma enerjisine (I₁) göre sıralayan yeni bir periyodik tablo: Enerji Sıralı Periyodik Tablo. Her satır 1 eV'lik bir enerji aralığıdır; elementler en kolay iyonlaşan sezyumdan en zor iyonlaşan helyuma doğru dizilir ve her biri bir enerji sıra numarası (E) alır. Hidrojen oksijenin yanına, lavrensiyum alkali metallerin yanına taşınır. Üç boyutlu basamaklı model, klasik tabloya geçiş animasyonu, düz tablo, ICP-MS, yüzey iyonlaşması, Güneş FIP etkisi ve yıldızlararası ortam için uygulama eşikleri, üç boyutlu modelde Pauling elektronegatifliği, kovalent atom yarıçapı, erime noktası, kaynama noktası ve oda sıcaklığındaki hâl (katı, sıvı, gaz) görünümleri ile metalleri, yarı metalleri, ametalleri ve soy gazları ayrı bölümlerde gösteren sınıf tablosu, veri tablosu ve kaynakça içerir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal: a reference tool proposing a new arrangement, calm and exact
+   THEME "Hesap kâğıdı": the table is plotted like a measurement on engineering paper; graphite ink and three coloured-pencil inks for the blocks
+   TYPE Atkinson Hyperlegible Next throughout: its distinct I/l/1 and O/0 keep element symbols (I, Cl, Al, Il-like pairs) unambiguous */
+:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#1c201d);--ink:light-dark(#272b2c,#e4e8dd);--ink2:light-dark(#596057,#9ca395);--line:light-dark(#c9d1bf,#363c35);--grid:light-dark(#dde3d3,#252a25);--soft:light-dark(#e2e6d8,#262b26);--blue:light-dark(#234b82,#a3c0e8);--plinth:light-dark(#dce1d2,#272c27);--mute:light-dark(#d3d8c9,#454c43);--cs:light-dark(#2f5d9b,#5a8fd0);--cp:light-dark(#b3364a,#c4566a);--cdf:light-dark(#c09a2e,#c3a040);--cdfk:light-dark(#957214,#c3a040);--phs:light-dark(#a4ab9c,#687263);--phl:light-dark(#17708f,#3f9dbd);--phg:light-dark(#9ec3e6,#a9cdee);--clm:light-dark(#62778e,#8fa6bf);--clml:light-dark(#9a8630,#c2ad55);--clnm:light-dark(#3d8a57,#6dbb88);--clng:light-dark(#7a58a8,#ab8dd6)}
+/* cell tint strength per scheme: strong enough to carry the class on paper, lighter on the dark ground where warm tints turn muddy */
+:root{--kf:34%;--kb:4px;--side:292px;--top:72px;--hh:72px}
+:root[data-theme=dark]{--kf:26%;--kb:5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--kf:26%;--kb:5px}}
+/* browsers without light-dark(): the light paper theme */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#eef0e6;--ink:#272b2c;--ink2:#596057;--line:#c9d1bf;--grid:#dde3d3;--soft:#e2e6d8;--blue:#234b82;--plinth:#dce1d2;--mute:#d3d8c9;--cs:#2f5d9b;--cp:#b3364a;--cdf:#c09a2e;--cdfk:#957214;--phs:#a4ab9c;--phl:#17708f;--phg:#9ec3e6;--clm:#62778e;--clml:#9a8630;--clnm:#3d8a57;--clng:#7a58a8}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scrollbar-color:color-mix(in srgb,var(--ink2) 45%,transparent) transparent;caret-color:var(--ink)}
+::selection{background:color-mix(in srgb,var(--cs) 28%,var(--bg));color:var(--ink)}
+.snav svg,.dx svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snav button,.dx{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin-bottom:4px}
+p{margin:0}
+button:focus-visible,input:focus-visible,#stage:focus-visible,tr:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;min-height:600px}
+.hdr{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:var(--top);padding:10px 24px;border-bottom:1px solid var(--line);background:var(--bg)}
+.ttl h1{font:700 21px/1.2 "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;letter-spacing:0}
+.ttl p{font-size:13px;color:var(--ink2);line-height:1.4}
+.menu{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.mi{flex:none;font:500 14px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:none;border:0;border-radius:2px;padding:0 11px;min-height:38px;cursor:pointer;white-space:nowrap}
+.mi:hover{background:var(--soft)}
+.mi[aria-expanded=true]{background:none;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+.mi:focus-visible{outline-offset:-2px}
+.work{grid-column:1;grid-row:2;position:relative;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- controls that change the table ---------- */
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 24px;border-bottom:1px solid var(--line)}
+.grp{display:flex;align-items:center;gap:8px}
+.gl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gl.vis{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:13px;color:var(--ink2)}
+.gi{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{font:500 13px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);border:0;border-left:1px solid var(--line);padding:0 9px;min-height:34px;min-width:36px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+/* the property list is long: on a narrow screen it wraps onto more lines instead of cutting the names */
+#prop{flex-wrap:wrap;max-width:min(100%,calc(100vw - 30px))}#prop button{flex:1 0 auto;border-top:1px solid var(--line);margin-top:-1px}
+.seg button:hover{background:var(--soft)}
+.psel{display:none}
+.nw{white-space:nowrap}
+/* a fade on an edge says the content goes on beyond it (the flat table keeps its sticky row labels unfaded) */
+.flatview{--pl:24px}
+.flatview.xl,.flatview.xr{--a:calc(var(--pl) + var(--fbw));-webkit-mask-image:linear-gradient(90deg,#000 var(--a),#0000 var(--a),#000 calc(var(--a) + var(--ml,0px)),#000 calc(100% - var(--mr,0px)),#0000 100%);mask-image:linear-gradient(90deg,#000 var(--a),#0000 var(--a),#000 calc(var(--a) + var(--ml,0px)),#000 calc(100% - var(--mr,0px)),#0000 100%)}
+.xl{--ml:30px}.xr{--mr:30px}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.seg button:focus-visible{outline-offset:-3px}
+#trng{width:84px;height:24px;accent-color:var(--ink);margin:0}
+#tout{font-size:13px;font-variant-numeric:tabular-nums;min-width:4.6em;color:var(--ink)}
+.tinfo{margin:0;font-size:13px;color:var(--ink2);line-height:1.5}
+.tinfo b{color:var(--ink);font-weight:600}
+
+/* ---------- table area ---------- */
+.view{position:relative;flex:1 1 auto;min-height:0}
+/* view angle sits on the model itself: it only concerns the 3D stage */
+.vcorner{position:absolute;top:10px;right:12px;z-index:2}
+.vcorner .seg{background:var(--bg)}
+#stage{position:absolute;inset:0;background:var(--bg);touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage:focus-visible{outline-offset:-2px}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flatview{position:absolute;inset:0;overflow:auto;container-type:inline-size;padding:16px 24px 20px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/12px 12px,var(--bg);background-attachment:local}
+.app:not([data-mode=flat]) .flatview,.app:not([data-mode=d3]) #stage,.app:not([data-mode=cls]) .clsview{display:none}
+/* group-energy map: x = classic group (plus the f-series), y = I1 on a true linear scale */
+/* class table: the classic table pulled apart into four sections that keep group and period positions; periods line up across sections */
+.clsview{position:absolute;inset:0;overflow:auto;container-type:inline-size;padding:14px 24px 20px;--cw:clamp(26px,calc((100cqw - 262px) / 28),50px)}
+.clsview:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.cwrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px 22px;width:max-content;max-width:100%;margin:0 auto}
+.cpan{display:flex;flex-direction:column}
+.ct{height:50px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px;white-space:nowrap}
+.ct h3{display:flex;align-items:center;gap:7px;margin:0;font-size:16px}
+.ct h3 span{font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ct p{font-size:12px;color:var(--ink2);line-height:1.3}
+.cg{display:grid;gap:3px;grid-template-rows:16px repeat(7,calc(var(--cw) * 1.18)) 6px repeat(2,calc(var(--cw) * 1.18))}
+.cg .gn{font-size:11px;color:var(--ink2);text-align:center;align-self:end;font-variant-numeric:tabular-nums}
+.cg .pn{font-size:11px;color:var(--ink2);align-self:center;text-align:right;padding-right:4px}
+.cg .cph{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink2);border:1px dashed var(--line);border-radius:2px;text-align:center;line-height:1.1}
+.cg .cfl{font-size:11.5px;color:var(--ink2);align-self:center;white-space:nowrap}
+.clsview .cell{width:var(--cw)}
+.clsview .cell b{font-size:clamp(13px,calc(var(--cw) * 0.5),16px)}
+.clsview .cell .zz{font-size:clamp(8px,calc(var(--cw) * 0.29),9.5px)}
+.clsview .cell.bd:not(.sel){box-shadow:none;outline:3px double var(--ink2);outline-offset:-3px}
+.cnote{font-size:12.5px;color:var(--ink2);max-width:72ch;margin:16px auto 0;line-height:1.5}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:4px 8px;font-size:13px;white-space:nowrap;z-index:3}
+#tip{transform:translate(-50%,calc(-100% - 12px))}
+.msg{position:absolute;inset:auto 16px 45% 16px;text-align:center;color:var(--ink2)}
+.lgbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding:9px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.legend li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{--k:var(--cs);display:inline-block;width:16px;height:14px;background:color-mix(in srgb,var(--k) var(--kf),var(--bg));border-top:3px solid var(--kk,var(--k));border-radius:2px}
+.sw.c-m,.cell.c-m{--k:var(--clm)}.sw.c-ml,.cell.c-ml{--k:var(--clml)}.sw.c-nm,.cell.c-nm{--k:var(--clnm)}.sw.c-ng,.cell.c-ng{--k:var(--clng)}
+.sw.phs{--k:var(--phs)}.sw.phl{--k:var(--phl)}.sw.phg{--k:var(--phg)}
+.sw.p{--k:var(--cp)}.sw.df{--k:var(--cdf);--kk:var(--cdfk)}.sw.off{--k:var(--mute)}
+.sw.nd{background:var(--bg);border:1px dashed var(--ink2)}
+.sw.z{background:color-mix(in srgb,var(--ink) 7%,var(--bg));border:1px solid var(--ink2);height:6px;margin:4px 0}
+.sw.bd{background:var(--bg);border:3px double var(--ink2)}
+.sw.pr{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink2) 45%,transparent) 0 1px,transparent 1px 4px),var(--bg);border:1px solid var(--ink2)}
+.hint{margin:0}
+.legend .avg{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:2px}
+.legend .avg:empty{display:none}
+.flat .cell.bd:not(.sel):not(.off){outline:3px double var(--ink2);outline-offset:-3px}
+.mini{display:none}
+.pfoot{display:none}
+
+/* flat table */
+.fhead{position:sticky;left:0;width:min(100cqw,calc(var(--fbw,76px) + var(--n,28) * (var(--cw) + 2px)));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;margin:0 auto 14px}
+.keybox{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink2)}
+.keybox .cell{--cw:56px;cursor:default;pointer-events:none}
+.keybox .cell b{font-size:19px}
+.keybox .cell .e,.keybox .cell .zz,.keybox .cell .v{font-size:11px}
+.keybox dl{display:grid;grid-template-columns:auto auto;gap:1px 10px;margin:0}
+.keybox dt{color:var(--ink);font-weight:500}
+.keybox dd{margin:0}
+.fnote{font-size:13px;color:var(--ink2);max-width:44ch}
+.flatview{--fbw:76px;--n:28;--cw:clamp(30px,calc((100cqw - var(--fbw) - 20px) / var(--n) - 2px),52px)}
+/* 100cqw includes the width of a classic scroll bar: 16px are kept back for it */
+.flatview.wide{--fbw:104px}
+.flat{display:flex;flex-direction:column;gap:3px;width:max-content;min-width:calc(var(--fbw) + var(--n) * (var(--cw) + 2px));margin:0 auto}
+.fr{display:grid;grid-template-columns:var(--fbw) minmax(0,1fr);align-items:center}
+.fb{position:sticky;left:0;z-index:3;box-shadow:-24px 0 0 var(--bg);padding-right:8px;align-self:stretch;display:flex;align-items:center;background:var(--bg);font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc{display:flex;justify-content:center;gap:2px}
+/* a hairline runs through each row so the label on the left can be followed to the cells */
+.fr:not(.gap) .fc{background:linear-gradient(color-mix(in srgb,var(--ink2) 55%,transparent),color-mix(in srgb,var(--ink2) 55%,transparent)) 0 50%/100% 1px no-repeat}
+.fr.gap{height:16px}
+.fr.cont{margin-top:-1px}
+.flat .cell .v{white-space:nowrap}.flat .cell .v.sm{font-size:9px;letter-spacing:-.02em}
+.fr.gap .fc span{display:block;width:30%;border-top:1px dashed var(--line)}
+.fr.gap .fb{font-size:11px}
+.cell{--k:var(--cs);position:relative;flex:none;width:var(--cw);height:calc(var(--cw) * 1.18);padding:0;border:0;border-top:var(--kb) solid var(--kk,var(--k));border-radius:2px;background:color-mix(in srgb,var(--k) var(--kf),var(--bg));color:var(--ink);font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.cell.phs{--k:var(--phs)}.cell.phl{--k:var(--phl)}.cell.phg{--k:var(--phg)}
+.cell.nd{--k:var(--line);background:var(--bg);color:var(--ink2);border-top-color:transparent}.cell.nd:not(.sel){box-shadow:none;outline:1px dashed var(--ink2);outline-offset:-1px}
+.cell.p{--k:var(--cp)}.cell.df{--k:var(--cdf);--kk:var(--cdfk)}
+.cell:not(.pr):not(.sel){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 45%,transparent)}
+.cell.off:not(.sel){box-shadow:inset 0 0 0 1px var(--line)}
+.cell:hover{background:color-mix(in srgb,var(--k) calc(var(--kf) * 2),var(--bg))}
+.cell.pr{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--k) 26%,transparent) 0 1px,transparent 1px 6px),color-mix(in srgb,var(--k) 6%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 75%,var(--bg))}
+.cell.off{--k:var(--mute);--kk:var(--mute);color:var(--ink2)}
+.cell.off.pr{box-shadow:inset 0 0 0 1px var(--mute)}
+.cell.sel{box-shadow:0 0 0 2px var(--ink);z-index:1}
+.cell:focus-visible{outline:2px solid var(--blue);outline-offset:2px;z-index:2}
+.cell .e,.cell .zz{position:absolute;top:3px;line-height:1;letter-spacing:-.02em}
+.cell .e{left:2px;font-size:10px;font-weight:600}
+.cell .zz{right:2px;font-size:9.5px;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.cell b{position:absolute;left:0;right:0;top:33%;font-size:16px;font-weight:600;line-height:1}
+.cell .v{position:absolute;left:0;right:0;bottom:3px;font-size:10.5px;line-height:1}
+@container (max-width:1311px){.cell{height:calc(var(--cw) * 1.32)}.cell .zz{display:none}.cell .e{top:2px;font-size:10px}.cell b{top:13px;font-size:14.5px}.cell .v{bottom:2px;font-size:10px;letter-spacing:-.02em}}
+.cell.pr b,.cell.pr .v{font-style:italic}
+#ftip{transform:translate(-50%,calc(-100% - 8px))}
+
+/* ---------- selected element column ---------- */
+.side{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:var(--bg)}
+.shead{position:relative;z-index:5;min-height:var(--top);padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.qlist{position:absolute;left:16px;right:16px;top:calc(100% - 11px);margin:0;padding:4px 0;list-style:none;background:var(--bg);border:1px solid var(--ink2);border-radius:2px;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
+.qlist li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 10px;font-size:14px;cursor:pointer}
+.qlist li b{font-weight:600}
+.qlist li span{color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.qlist li:hover,.qlist li[aria-selected=true]{background:var(--soft)}
+#q{font:15px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ink2);border-radius:2px;padding:0 10px;min-height:34px;width:100%;font-size:14px}
+.qm{font-size:13px;color:var(--ink);font-weight:500}
+.qm:empty{display:none}
+.pscroll{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 16px 14px}
+.slab{font-size:12px;color:var(--ink2);margin-bottom:6px}
+#pbody{display:flex;flex-direction:column;gap:11px}
+.id{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.idt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.id .s{font:700 40px/.9 "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif}
+.idt div{font-size:13px;color:var(--ink2);line-height:1.35;min-width:0}
+.id strong{display:block;font-size:17px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+/* shell (Bohr) diagram: nucleus in the element's colour, one ring per shell, outer-shell electrons darker */
+.bohr{display:block;width:84px;height:84px;overflow:visible}
+.bohr .ring{fill:none;stroke:var(--ink2);stroke-opacity:.42;stroke-width:.7}
+.bohr .ein{fill:var(--ink2)}
+.bohr .eout{fill:var(--ink)}
+.bohr .nuc{stroke:var(--ink);stroke-opacity:.5;stroke-width:.6}
+.bohr.pr .ein,.bohr.pr .eout{fill-opacity:.55}
+.rdo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;font-size:18px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.rdo i{font-style:normal;font-weight:400;color:var(--ink2);font-size:13px;margin-right:5px}
+.rdo small{font-size:13px;font-weight:400;color:var(--ink2);margin-left:3px}
+.fig2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:end}
+.fig2 .fl{display:block;font-size:12px;color:var(--ink2);margin-bottom:3px}
+.fig2 .fv{font:500 30px/1.05 "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig2 small{font-size:14px;color:var(--ink2);margin-left:4px}
+.fsub{font-size:12px;line-height:1.45;color:var(--ink2);margin-top:-6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.val{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:32px;font-weight:600;line-height:1.1;white-space:nowrap}
+.val small{font-size:15px;font-weight:400;color:var(--ink2)}
+.val .chip{margin-left:auto;align-self:center;font-size:13px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:2px 8px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:13px;line-height:1.45}
+.kv dt{color:var(--ink2)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.kv .d{color:var(--ink2)}
+/* orbital (box) diagram of the valence subshells: Pauli (two opposite spins per box) and Hund (single, parallel spins first) */
+.kv .kvf{grid-column:1/-1}
+.kv dt.kvf{margin-top:4px}
+.orb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:2px}
+.og{display:inline-flex;align-items:center;gap:5px}
+.ol{font-size:12px;color:var(--ink2);min-width:2.1em}
+.obs{display:inline-flex}
+.ob{display:inline-flex;align-items:center;justify-content:center;width:18px;height:20px;border:1px solid var(--ink2);margin-left:-1px;font:600 13px/1 "Segoe UI Symbol","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.ob:first-child{margin-left:0}
+.ob i{font-style:normal;width:7px;text-align:center}
+.orb.pr .ob{border-style:dashed;color:var(--ink2)}
+.unp{font-size:12px;color:var(--ink2);white-space:nowrap}
+.note{font-size:13px;line-height:1.5;border-top:1px solid var(--line);padding-top:10px}
+.note+.note{border-top:0;padding-top:0}
+.note b{font-weight:600}
+.snav{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.snav button{flex:1;font:500 14px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;min-height:34px;cursor:pointer}
+.snav button:hover:not(:disabled){background:var(--soft)}
+.snav button:disabled{opacity:.4;cursor:default}
+.sfoot{padding:0 16px 10px;font-size:12px;color:var(--ink2)}
+
+/* ---------- extras sheet (opens from the title bar, covers the work area only) ---------- */
+#sheet{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;background:var(--bg)}
+@media(prefers-reduced-motion:no-preference){#sheet:not([hidden]){animation:sheetIn .18s ease-out}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-6px)}}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;border-bottom:1px solid var(--line)}
+.shd h2{font:600 20px/1.25 "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif}
+.shd h2:focus{outline:none}
+.dx{flex:none;font:500 14px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:0 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.dx:hover{background:var(--soft)}
+.sbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 28px 40px}
+.dpan{max-width:1120px}
+.lead{color:var(--ink2);max-width:80ch}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px}
+.kick{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.abs{max-width:66ch;color:var(--ink2)}
+.abs+.abs{margin-top:12px}
+.abs b{color:var(--ink);font-weight:500}
+.eq{white-space:nowrap;color:var(--ink)}
+.rh{font-size:14px;font-weight:600;margin:0 0 10px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:12px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:26px minmax(0,1fr);border-top:1px solid var(--ink);padding-top:8px;font-size:15px;color:var(--ink2);line-height:1.5}
+.rules li::before{content:counter(r);font-weight:600;color:var(--ink)}
+.rules b{color:var(--ink);font-weight:500}
+.read{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 56px;font-size:15px;color:var(--ink2)}
+.read b{color:var(--ink);font-weight:600}
+.items{margin-top:20px;border-top:1px solid var(--ink)}
+.items article{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:6px 40px;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.ab{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:76ch}
+.cnt{font-size:14px;color:var(--ink2);margin-top:6px}.cnt b{color:var(--ink);font-weight:500}
+.items p{font-size:15px;color:var(--ink2)}
+.mv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:2px 0 4px;font-size:14px}
+.mv dt{color:var(--ink2)}
+.mv dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.go{align-self:flex-start;margin-top:2px;font:500 14px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--blue);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.scroll{margin-top:4px;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--ink2);vertical-align:bottom}
+thead th{position:sticky;top:-22px;background:var(--bg);box-shadow:inset 0 -1px 0 var(--ink2);z-index:1}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sb{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin:0;cursor:pointer;text-align:inherit;white-space:nowrap}
+.sb:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sb::after{content:"";display:inline-block;width:1.1em;text-align:center}
+th[aria-sort=ascending] .sb::after{content:"↑"}th[aria-sort=descending] .sb::after{content:"↓"}
+th[aria-sort] .sb{color:var(--ink);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+tbody tr.on{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+tbody tr:focus-visible{outline-offset:-2px}
+.tn{font-size:13px;color:var(--ink2);margin-top:10px;max-width:1060px}
+.refs{margin:0;padding-left:1.8em;font-size:14px;color:var(--ink2);max-width:104ch}
+.refs li{margin-bottom:6px;padding-left:4px;scroll-margin:40px;transition:background-color .3s}
+.refs li.hl{background:color-mix(in srgb,var(--blue) 14%,var(--bg))}
+.refs li:focus{outline:none}
+.refs a{color:var(--blue);overflow-wrap:anywhere}
+.nh{margin-top:26px;font-size:17px}
+.notes{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2);max-width:104ch}
+.notes li{margin-bottom:6px}
+.lnk{font:inherit;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cite{font:inherit;font-size:.92em;color:var(--blue);background:none;border:0;padding:0 1px;cursor:pointer}
+.cite:hover{text-decoration:underline}
+
+/* ---------- narrower screens ---------- */
+@media(max-width:1440px){:root{--side:264px}}
+@media(max-width:1100px){:root{--side:244px}}
+@media(max-width:1180px){.hdr,.tools,.lgbar{padding-left:18px;padding-right:18px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .app{display:block;height:auto;min-height:0}
+ .hdr{position:sticky;top:0;z-index:30;padding:8px 14px 4px;gap:2px 16px}
+ .ttl h1{font-size:17px}
+ .menu{margin:0 -14px;padding:2px 10px 4px;width:calc(100% + 28px)}
+ .mi{min-height:40px}
+ .tools{padding:12px 14px;gap:10px 18px}
+ .view{flex:none}
+ #stage{position:relative;inset:auto;aspect-ratio:4/3;max-height:70svh;width:100%}
+ .flatview{position:static;padding:12px 14px 16px;--pl:14px}
+ #prop{display:none}
+ #gprop{width:100%}
+ #lp{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:13px;color:var(--ink2)}
+ .psel{display:block;flex:1 1 auto;min-width:0;max-width:340px;font:500 15px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--ink);background-color:var(--bg);border:1px solid var(--ink2);border-radius:2px;padding:0 34px 0 10px;min-height:44px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+ .work>.shead{border-bottom:1px solid var(--line)}
+ .clsview{position:static;padding:12px 14px 16px}
+ .fb{box-shadow:-14px 0 0 var(--bg)}
+ .menu{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+
+ .lgbar{padding:9px 14px}
+ .hint{display:none}
+ .mini{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;font:500 14px "Atkinson Hyperlegible Next",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:2px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left}
+ .mini span{color:var(--blue);white-space:nowrap}
+ .side{border-left:0;border-top:1px solid var(--ink);scroll-margin-top:var(--hh)}
+ .shead{min-height:0;padding:12px 14px}
+ .qlist{left:14px;right:14px}
+ .pscroll{overflow:visible;padding:16px 14px}
+ .snav{padding:12px 14px}
+ .sfoot{padding:0 14px 20px}
+ #sheet{position:fixed;inset:var(--hh) 0 0 0;z-index:25;border-top:1px solid var(--line)}
+ .shd{padding:10px 14px}.shd h2{font-size:17px}
+ .sbody{padding:16px 14px 32px}
+ .about,.read{grid-template-columns:minmax(0,1fr)}
+ :root.lock{overflow:hidden}
+}
+@media(max-width:640px){
+ .items article{grid-template-columns:minmax(0,1fr)}
+ .grp{width:100%;align-items:flex-start}.gi{flex-wrap:wrap;width:100%}#trng{flex:1 1 160px}
+ .scroll{overflow-x:auto}
+ .scroll.xl,.scroll.xr{-webkit-mask-image:linear-gradient(90deg,#0000,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),#0000);mask-image:linear-gradient(90deg,#0000,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),#0000)}
+ table{font-size:13px}th,td{padding:6px 6px}
+ thead th{position:static}
+ #tbl tr>:nth-child(6),#tbl tr>:nth-child(8),#tbl tr>:nth-child(9),#tbl tr>:nth-child(10),#tbl tr>:nth-child(11),#tbl tr>:nth-child(12),#tbl tr>:nth-child(13),#tbl tr>:nth-child(14),#tbl tr>:nth-child(15){display:none}
+ .fhead{justify-content:flex-start;margin-left:0}
+}
+
+@media(pointer:coarse){.seg button,.mi,.snav button,.dx{min-height:44px}}
+/* in the 3D view the legend shows the solid column colours */
+.app:not([data-mode=flat]) .sw:not(.pr):not(.off):not(.nd):not(.bd){background:var(--kk,var(--k))}
+/* ---------- print: the flat table on one landscape page, always in light colours ---------- */
+@media print{@page{size:A4 landscape;margin:10mm}
+ :root,:root[data-theme]{color-scheme:light;--kf:34%;--kb:4px}
+ .app{display:block;height:auto;min-height:0}
+ .hdr{padding:0 0 6pt;border:0;min-height:0}.ttl h1{font-size:16pt}
+ .menu,.tools,#stage,.hint,.mini,.side,#sheet,#ftip,#tip{display:none!important}
+ .work,.view{display:block;position:static;height:auto}
+ .work{zoom:.82}
+ .cell{height:calc(var(--cw) * 1.12)}.cell b{top:27%}.cell .v{bottom:2px}
+ .flatview{display:block!important;position:static;overflow:visible;container-type:normal;padding:6pt 0 0;--cw:32px;-webkit-mask-image:none!important;mask-image:none!important}
+ .flat{min-width:0}.fr{grid-template-columns:54px minmax(0,1fr)}.fb{position:static}
+ .fhead{max-width:none}
+ .lgbar{border:0;padding:8pt 0 0}.tinfo{display:none!important}
+ .pfoot{display:block;font-size:8.5pt;color:var(--ink2);margin:4pt 0 0}
+ .cell,.sw,.keybox .cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cell b{font-size:13px}.cell .v{font-size:8.5px}.cell .e{font-size:8px}.cell .zz{font-size:7px}
+ .flat{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-mode="d3">
+<header class="hdr" id="hdr">
+  <div class="ttl"><h1>Enerji Sıralı Periyodik Tablo</h1><p id="crit">Ölçüt: birinci iyonlaşma enerjisi (I₁)</p></div>
+  <nav class="menu" aria-label="Ek bilgiler"><button type="button" class="mi" data-sec="about" aria-controls="sheet" aria-expanded="false">Tablo hakkında</button><button type="button" class="mi" data-sec="moves" aria-controls="sheet" aria-expanded="false">Yer değişiklikleri</button><button type="button" class="mi" data-sec="thr" aria-controls="sheet" aria-expanded="false">Uygulama eşikleri</button><button type="button" class="mi" data-sec="data" aria-controls="sheet" aria-expanded="false">Veri tablosu</button><button type="button" class="mi" data-sec="refs" aria-controls="sheet" aria-expanded="false">Kaynaklar ve notlar</button></nav>
+</header>
+
+<main class="work" id="work">
+  <div class="tools" id="tools" role="group" aria-label="Tablo ayarları">
+    <div class="grp"><span class="gl" id="lm">Gösterim</span><div class="seg" id="mode" role="group" aria-labelledby="lm"><button type="button" data-m="d3" aria-pressed="true">3D model</button><button type="button" data-m="flat" aria-pressed="false">Düz tablo</button></div></div>
+    <div class="grp" id="gprop"><span class="gl" id="lp">Özellik</span><select id="psel" class="psel" aria-labelledby="lp"></select><div class="seg" id="prop" role="group" aria-labelledby="lp"><button type="button" data-p="ie" aria-pressed="true">İyonlaşma enerjisi</button><button type="button" data-p="en" aria-pressed="false">Elektronegatiflik</button><button type="button" data-p="ea" aria-pressed="false">Elektron ilgisi</button><button type="button" data-p="r" aria-pressed="false">Kovalent yarıçap</button><button type="button" data-p="mp" aria-pressed="false">Erime noktası</button><button type="button" data-p="bp" aria-pressed="false">Kaynama noktası</button><button type="button" data-p="ph" aria-pressed="false">Oda sıcaklığında hâl</button><button type="button" data-p="cls" aria-pressed="false">Metal, ametal</button></div></div>
+    <div class="grp" id="gunit" hidden><span class="gl vis" id="lu">Birim</span><div class="seg" id="unit" role="group" aria-labelledby="lu"><button type="button" data-u="K" aria-pressed="true" aria-label="Kelvin">K</button><button type="button" data-u="C" aria-pressed="false" aria-label="Santigrat derece">°C</button></div></div>
+    <div class="grp" id="gcol"><span class="gl vis" id="lc">Renk</span><div class="seg" id="cmode" role="group" aria-labelledby="lc"><button type="button" data-c="blk" aria-pressed="true" aria-label="Renk elektron bloğunu gösterir">Blok</button><button type="button" data-c="cls" aria-pressed="false" aria-label="Renk metal sınıfını gösterir">Metal sınıfı</button></div></div>
+    <div class="grp" id="glay"><span class="gl vis" id="ll">Düzen</span><div class="seg" id="layout" role="group" aria-labelledby="ll"><button type="button" data-l="ladder" id="lladder" aria-pressed="true">Enerji sırası</button><button type="button" data-l="classic" aria-pressed="false">Klasik tablo</button></div></div>
+    <div class="grp" id="gthr"><span class="gl vis" id="lt">Eşik</span><div class="gi"><div class="seg" id="thr" role="group" aria-labelledby="lt"></div><input type="range" id="trng" min="3" max="25" step="0.05" value="13.6" aria-label="Özel eşik değeri, elektronvolt"><output id="tout" for="trng"></output></div></div>
+  </div>
+
+  <div class="view" id="view">
+    <div class="grp vcorner" id="gview"><span class="gl" id="lv">Görünüm açısı</span><div class="seg" id="views" role="group" aria-labelledby="lv"><button type="button" data-v="persp" aria-pressed="true">Perspektif</button><button type="button" data-v="top" aria-pressed="false">Üstten</button><button type="button" data-v="front" aria-pressed="false">Önden</button></div></div>
+    <div id="stage" tabindex="0" role="application" aria-roledescription="üç boyutlu model" aria-label="Enerji sıralı periyodik tablo, üç boyutlu model" aria-describedby="hint"><div id="tip" class="tip" hidden></div></div>
+    <div class="clsview" id="clsview" tabindex="0" aria-describedby="hint"><div class="cwrap" id="clsg" role="group" aria-label="Sınıf tablosu: metaller, yarı metaller, ametaller ve soy gazlar ayrı bölümlerde"></div><p class="cnote" id="cnote"></p></div>
+    <div class="flatview" id="flatview">
+      <div class="flat" id="flat" role="group" aria-label="Düz tablo" aria-describedby="hint"></div>
+      <div id="ftip" class="tip" hidden></div>
+    </div>
+  </div>
+
+  <div class="lgbar">
+    <ul class="legend" aria-label="Renk açıklaması"><li class="lgbk"><i class="sw"></i>s-bloğu</li><li class="lgbk"><i class="sw p"></i>p-bloğu</li><li class="lgbk"><i class="sw df"></i>d- ve f-bloğu</li><li class="lgcl" hidden><i class="sw c-m"></i>Metal<span class="avg" data-k="m"></span></li><li class="lgcl" hidden><i class="sw c-ml"></i>Yarı metal<span class="avg" data-k="ml"></span></li><li class="lgcl" hidden><i class="sw c-nm"></i>Ametal<span class="avg" data-k="nm"></span></li><li class="lgcl" hidden><i class="sw c-ng"></i>Soy gaz<span class="avg" data-k="ng"></span></li><li class="lgcl" id="lgbd" hidden><i class="sw bd"></i>Sınır durumu</li><li class="lgph" hidden><i class="sw phs"></i>Katı</li><li class="lgph" hidden><i class="sw phl"></i>Sıvı</li><li class="lgph" hidden><i class="sw phg"></i>Gaz</li><li id="lgpr"><i class="sw pr"></i><span id="lgprt">Ölçüm değil (tahmin ya da hesap)</span></li><li id="lgz" hidden><i class="sw z"></i>0 eV düzlemi</li><li id="lgnd" hidden><i class="sw nd"></i>Değer yok</li><li id="lgoff" hidden><i class="sw off"></i>Eşikte veya üstünde</li></ul>
+    <p class="tinfo" id="tinfo" hidden></p>
+    <p class="hint" id="hint"></p>
+    <button type="button" class="mini" id="mini"></button>
+  </div>
+  <p class="pfoot" id="pfoot"></p>
+
+  <section id="sheet" aria-labelledby="sheetTitle" hidden>
+    <div class="shd"><h2 id="sheetTitle" tabindex="-1"></h2><button type="button" class="dx" id="sheetX">Kapat<svg aria-hidden="true" viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>
+    <div class="sbody" id="sbody">
+      <div class="dpan" id="pan-about" hidden>
+        <div class="about">
+          <div>
+            <p class="abs">Bu tablo elementleri atom numarası yerine <b>birinci iyonlaşma enerjisine</b> göre düzenler. I₁, gaz hâlindeki nötr bir atomdan en zayıf bağlı elektronu uzaklaştırmak için gereken en düşük enerjidir: <span class="eq">X(g) → X⁺(g) + e⁻</span>.</p>
+            <p class="abs">Klasik periyodik tablo genel kullanım için geçerliliğini korur. Bu düzen, iyonlaşmanın belirleyici olduğu alanlar için tasarlanmıştır: kütle spektrometrisi, plazma fiziği, yüzey iyonlaşması ve astrofizik.</p>
+          </div>
+          <div>
+            <p class="rh">Düzenleme ilkeleri</p>
+            <ol class="rules">
+              <li><span>Elementler I₁ değerine göre küçükten büyüğe sıralanır ve her biri bir <b>enerji sıra numarası (E)</b> alır: E = 1 sezyum (3,89 eV), E = 118 helyum (24,59 eV).</span></li>
+              <li><span>Her satır <b>1 eV genişliğinde bir enerji aralığıdır</b>. Satırlar aşağıdan yukarıya, satır içindeki elementler soldan sağa doğru artan I₁ ile dizilir.</span></li>
+              <li><span>Satır uzunlukları verinin dağılımını izler: elementlerin çoğu 5–8 eV arasında toplandığından tablo ortada genişler, en üstte tek elemente (helyum) daralır.</span></li>
+              <li><span>Renk elektron bloğunu ya da, renk seçicisinde seçildiğinde, metal sınıfını gösterir; hâl görünümünün kendi renkleri vardır. Her elementin atom numarası (Z) ve klasik tablodaki konumu ayrıca belirtilir.</span></li>
+              <li><span>3D modelde sütun yüksekliği <b>Pauling elektronegatifliğine (χ)</b> [11], <b>elektron ilgisine (EA)</b> [14], <b>tek bağ kovalent yarıçapına (r)</b> [12] ya da normal basınçtaki <b>erime ve kaynama noktasına</b> [13] çevrilebilir. Bu durumda basamaklı düzenin her satırı ilgili büyüklüğün eşit genişlikte bir aralığıdır (0,25 χ, 0,25 eV, 20 pm, 250 K ya da 500 K). Değeri bilinmeyen elementler en önde kesikli kenarlı düz karo olarak durur. Elektron ilgisinde sütunlar yarı saydam 0 eV düzleminden başlar: pozitif değerler yukarı, kararlı eksi yüklü iyon oluşturmayan elementlerin (EA &lt; 0) negatif değerleri aşağı uzanır; bu elementler ayrı bir ön satırdadır.</span></li>
+              <li><span>3D modelin ayrı bir görünümü elementleri <b>25 °C ve 1 atm basınçtaki hâllerine</b> (katı, sıvı, gaz) göre gruplar. Hâl, erime ve kaynama noktalarından [13] hesaplanır; normal koşullarda sıvı olduğu ölçülmüş yalnızca iki element vardır: cıva ve brom. Fransiyum, kopernisyum ve flerovyum için kestirimler de sıvı hâli düşündürür; bunlar taralı gösterilir.</span></li>
+              <li><span><b>Düz tablo</b> her özellik için 3D modeldeki satırları iki boyutta gösterir; 28 hücreyi aşan bir satır iki satıra bölünür. Düz tabloda “Metal, ametal” seçildiğinde açılan <b>sınıf tablosu</b> klasik tabloyu dört bölüme ayırır: metaller, yarı metaller, ametaller ve soy gazlar. Her element klasik grup ve periyot konumunu korur. Yarı metallerin sınırı kaynaktan kaynağa değişir; burada altı yaygın yarı metale (B, Si, Ge, As, Sb, Te) kuramsal öngörülere dayanarak At ve Ts eklenmiştir. Tartışmalı elementler (Po, At, Ts, Og) çift çizgili kenarla gösterilir.</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="read">
+          <p><b>3D model.</b> Her satır 1 eV'lik bir enerji aralığıdır ve sütun yüksekliği I₁ ile orantılıdır. Öndeki satırlar kolay, arkadakiler zor iyonlaşan elementlerdir. Teorik tahminler, blok renginde çerçeveli ve taralı açık sütunlarla gösterilir. Bir eşik seçildiğinde yatay düzlem o enerji düzeyini işaretler; düzlemin üstünde kalan elementler boyasız (taş rengi) gösterilir. “Klasik tablo” düzeni elementleri klasik konumlarına taşır.</p>
+          <p><b>Düz tablo.</b> Aynı düzenin baskıya ve hızlı başvuruya uygun görünümüdür. Satır etiketleri enerji aralığını gösterir; kesikli çizgiler element bulunmayan aralıklardır. Hücrenin sol üstünde enerji sıra numarası (E), sağ üstünde atom numarası (Z), altında I₁ değeri yer alır. Teorik tahminler çerçeveli, taralı ve italik gösterilir.</p>
+          <p><b>Seçili element paneli.</b> Katman modeli her katmandaki elektron sayısını gösterir; dış katmandaki elektronlar koyu çizilir. Değerlik orbitalleri kutu diyagramıyla verilir: alt kabuklar enerji sırasına göre dolar (Aufbau ilkesi), bir orbitalde en fazla iki zıt spinli elektron bulunur (Pauli ilkesi) ve eş enerjili orbitallere elektronlar önce tek tek, aynı spinle yerleşir, ardından eşleşir (Hund kuralı). Cr, Cu ve Pd gibi elementler dolma sırasına uymaz; diyagram bunların gerçek temel hâl dizilimini gösterir. Z ≥ 104 dizilimleri kuramsaldır.</p>
+        </div>
+      </div>
+      <div class="dpan" id="pan-moves" hidden>
+        <p class="lead">Enerji sırası, klasik tabloda yan yana duran elementleri birbirinden ayırır, birbirinden uzak olanları ise yan yana getirir. Aşağıdaki değişiklikler bu düzenin en belirgin sonuçlarıdır. “Geçişi göster” düğmesi bu paneli kapatır ve elementi 3D modelde klasik konumundan yeni konumuna taşıyarak gösterir.</p>
+        <div class="items" id="moves"></div>
+      </div>
+      <div class="dpan" id="pan-thr" hidden>
+        <p class="lead">Birçok teknik ve doğal süreçte bir elementin iyonlaşıp iyonlaşmayacağını, I₁ değerinin belirli bir enerji eşiğinin altında kalıp kalmadığı belirler. Enerji sıralı tabloda bu eşikler, tabloyu kesen bir sınır olarak görünür. “Eşiği uygula” düğmesi eşiği tabloya uygular. Ayarlardaki kaydırıcıyla, kullanılan foton veya elektron kaynağına göre özel bir eşik de tanımlanabilir.</p>
+        <div class="items" id="thrs"></div>
+      </div>
+      <div class="dpan" id="pan-data" hidden>
+        <div class="scroll"><table id="tbl"><thead><tr><th class="n">E</th><th class="n">Z</th><th>Sembol</th><th>Element</th><th class="n">I₁ (eV)</th><th class="n">I₁ (kJ/mol)</th><th class="n">χ (Pauling)</th><th class="n">EA (eV)</th><th class="n">r (pm)</th><th class="n" id="thmp">Erime (K)</th><th class="n" id="thbp">Kaynama (K)</th><th>Hâl (25 °C)</th><th>Enerji aralığı</th><th>Blok</th><th>Metal sınıfı</th><th>Klasik konum</th><th>Veri</th></tr></thead><tbody></tbody></table></div>
+        <p class="tn">Deneysel değerler iki, teorik tahminler bir ondalık basamakla verilmiştir. Bir satır seçildiğinde elementin verileri seçili element sütununda gösterilir. Sütun başlığına tıklandığında tablo o sütuna göre sıralanır; ikinci tıklama sırayı tersine çevirir, değeri olmayanlar her zaman sonda kalır.</p>
+      </div>
+      <div class="dpan" id="pan-refs" hidden>
+        <ol class="refs">
+          <li id="ref-1">A. Kramida, Yu. Ralchenko, J. Reader ve NIST ASD Team, <i>NIST Atomic Spectra Database</i>, National Institute of Standards and Technology. <a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html">physics.nist.gov/PhysRefData/ASD/ionEnergy.html</a> (Z = 1–99).</li>
+          <li id="ref-2">S. Rothe vd., “Measurement of the first ionization potential of astatine by laser ionization spectroscopy”, <i>Nature Communications</i> 4, 1835 (2013).</li>
+          <li id="ref-3">T. K. Sato vd., “Measurement of the first ionization potential of lawrencium, element 103”, <i>Nature</i> 520, 209–211 (2015).</li>
+          <li id="ref-4">T. K. Sato vd., “First ionization potentials of Fm, Md, No, and Lr: verification of filling-up of 5f electrons and confirmation of the actinide series”, <i>Journal of the American Chemical Society</i> 140, 14609–14613 (2018).</li>
+          <li id="ref-5">P. Chhetri vd., “Precision measurement of the first ionization potential of nobelium”, <i>Physical Review Letters</i> 120, 263003 (2018).</li>
+          <li id="ref-6">Z = 104–118 için göreli kuantum kimyası hesaplamalarına dayanan literatür tahminleri; derleme için bkz. V. Pershina, “Electronic structure and properties of superheavy elements”, <i>Nuclear Physics A</i> 944, 578–613 (2015).</li>
+          <li id="ref-7">R. S. Houk, “Mass spectrometry of inductively coupled plasmas”, <i>Analytical Chemistry</i> 58, 97A–105A (1986).</li>
+          <li id="ref-8">J. M. Laming, “The FIP and inverse FIP effects in solar and stellar coronae”, <i>Living Reviews in Solar Physics</i> 12, 2 (2015).</li>
+          <li id="ref-9">B. T. Draine, <i>Physics of the Interstellar and Intergalactic Medium</i>, Princeton University Press (2011).</li>
+          <li id="ref-10">W. M. Haynes (ed.), <i>CRC Handbook of Chemistry and Physics</i>, 97. baskı, CRC Press (2016), “Electron work function of the elements”.</li>
+          <li id="ref-11">M. Winter, <i>WebElements</i>, Sheffield Üniversitesi, “Electronegativity (Pauling scale)”. Değerler A. L. Allred, “Electronegativity values from thermochemical data”, <i>J. Inorg. Nucl. Chem.</i> 17, 215–221 (1961) ve L. Pauling, <i>The Nature of the Chemical Bond</i>, 3. baskı, Cornell University Press (1960) çalışmalarına dayanır.</li>
+          <li id="ref-12">P. Pyykkö ve M. Atsumi, “Molecular single-bond covalent radii for elements 1–118”, <i>Chem. Eur. J.</i> 15, 186–197 (2009). Z ≥ 104 değerleri kuramsal hesaptır.</li>
+          <li id="ref-13">Erime ve kaynama noktaları: Wikipedia, “Melting points of the elements (data page)” ve “Boiling points of the elements (data page)” önerilen değerleri. Dayandıkları derlemeler: W. M. Haynes (ed.), <i>CRC Handbook of Chemistry and Physics</i>; Y. Zhang, J. R. G. Evans ve S. Yang, “Corrected values for boiling points and enthalpies of vaporization of elements in handbooks”, <i>J. Chem. Eng. Data</i> 56, 328–337 (2011). Z ≥ 100 elementlerin çoğunda ve At, Fr gibi bazı ağır elementlerde değerler kestirimdir.</li>
+          <li id="ref-14">Elektron ilgisi: Wikipedia, “Electron affinity (data page)”; değerler tek tek yayımlanmış lazer fotoayrılma ölçümlerine dayanır. Derleme: T. Andersen, “Atomic negative ions: structure, dynamics and collisions”, <i>Phys. Rep.</i> 394, 157–313 (2004). Sıfırın altındaki değerler S. G. Bratsch ve J. J. Lagowski, <i>Polyhedron</i> 5, 1763–1770 (1986) kestirimleridir; bazı lantanit, aktinit ve süper ağır element değerleri W. M. Haynes (ed.), <i>CRC Handbook</i> kestirimleri ya da kuramsal hesaplardır.</li>
+        </ol>
+        <h3 class="nh">Notlar</h3>
+        <ul class="notes">
+          <li>1 eV/atom = 96,485 kJ/mol. Fm, Md ve Lr için deneysel belirsizlik yaklaşık ±0,1 eV düzeyindedir.</li>
+          <li>Z = 104–118 elementlerinin değerleri teorik tahmindir; bu elementlerin enerji sıra numaraları (E) yeni ölçüm ve hesaplamalarla değişebilir.</li>
+          <li>Değerleri birbirine çok yakın elementlerin sırası ölçüm duyarlığına bağlıdır (ör. Al 5,986 eV, Cm 5,992 eV, Ga 5,999 eV).</li>
+          <li>Klasik düzende lantanitler (La–Lu) ve aktinitler (Ac–Lr) ana tablonun önünde iki ayrı f-sırası hâlinde gösterilmiştir; bu nedenle La, Lu, Ac ve Lr “f-sırası” olarak etiketlenir. IUPAC’ın 2021 geçici önerisi Sc–Y–Lu–Lr’yi 3. gruba yerleştirir; bu tercih enerji sırasını etkilemez.</li>
+          <li>I₁ değerleri kaynaktaki hassasiyetle verilmiştir. Enerji sıra numarası (E) 15 teorik tahmini de içerir; yalnızca deneysel değerlere göre sıra, seçili element sütununda ayrıca gösterilir.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="side" id="side" aria-labelledby="slab">
+  <div class="shead"><input id="q" type="search" role="combobox" aria-label="Element ara" aria-autocomplete="list" aria-expanded="false" aria-controls="qlist" placeholder="Element ara: sembol, ad, Z" title="Örnek: Au, altın, 79 (atom numarası) veya E 52 (enerji sıra numarası)" autocomplete="off"><ul id="qlist" class="qlist" role="listbox" aria-label="Eşleşen elementler" hidden></ul><span id="qmsg" class="qm" aria-live="polite"></span></div>
+  <div class="pscroll"><h2 class="slab" id="slab">Seçili elementin verileri</h2><div id="pbody"></div></div>
+  <div class="snav"><button type="button" id="pv" aria-label="Önceki element (daha düşük I₁)"></button><button type="button" id="nx" aria-label="Sonraki element (daha yüksek I₁)"></button></div>
+  <p class="sfoot">Veriler: NIST Atomic Spectra Database ve hakemli yayınlar <span class="nw">(<button type="button" class="lnk" data-sec="refs">kaynak listesi</button>).</span></p>
+</aside>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ================= DATA ================= */
+const RAW = `H Hidrojen 13.5984|He Helyum 24.5874|Li Lityum 5.3917|Be Berilyum 9.3227|B Bor 8.2980|C Karbon 11.2603|N Azot 14.5341|O Oksijen 13.6181|F Flor 17.4228|Ne Neon 21.5645|Na Sodyum 5.1391|Mg Magnezyum 7.6462|Al Alüminyum 5.9858|Si Silisyum 8.1517|P Fosfor 10.4867|S Kükürt 10.3600|Cl Klor 12.9676|Ar Argon 15.7596|K Potasyum 4.3407|Ca Kalsiyum 6.1132|Sc Skandiyum 6.5615|Ti Titanyum 6.8281|V Vanadyum 6.7462|Cr Krom 6.7665|Mn Mangan 7.4340|Fe Demir 7.9025|Co Kobalt 7.8810|Ni Nikel 7.6399|Cu Bakır 7.7264|Zn Çinko 9.3942|Ga Galyum 5.9993|Ge Germanyum 7.8994|As Arsenik 9.7886|Se Selenyum 9.7524|Br Brom 11.8138|Kr Kripton 13.9996|Rb Rubidyum 4.1771|Sr Stronsiyum 5.6949|Y İtriyum 6.2173|Zr Zirkonyum 6.6339|Nb Niyobyum 6.7589|Mo Molibden 7.0924|Tc Teknesyum 7.1194|Ru Rutenyum 7.3605|Rh Rodyum 7.4589|Pd Paladyum 8.3369|Ag Gümüş 7.5762|Cd Kadmiyum 8.9938|In İndiyum 5.7864|Sn Kalay 7.3439|Sb Antimon 8.6084|Te Tellür 9.0096|I İyot 10.4513|Xe Ksenon 12.1298|Cs Sezyum 3.8939|Ba Baryum 5.2117|La Lantan 5.5769|Ce Seryum 5.5386|Pr Praseodim 5.4730|Nd Neodim 5.5250|Pm Prometyum 5.5820|Sm Samaryum 5.6437|Eu Evropiyum 5.6704|Gd Gadolinyum 6.1498|Tb Terbiyum 5.8638|Dy Disprozyum 5.9389|Ho Holmiyum 6.0215|Er Erbiyum 6.1077|Tm Tulyum 6.1843|Yb İterbiyum 6.2542|Lu Lutesyum 5.4259|Hf Hafniyum 6.8251|Ta Tantal 7.5496|W Tungsten 7.8640|Re Renyum 7.8335|Os Osmiyum 8.4382|Ir İridyum 8.9670|Pt Platin 8.9588|Au Altın 9.2255|Hg Cıva 10.4375|Tl Talyum 6.1082|Pb Kurşun 7.4167|Bi Bizmut 7.2855|Po Polonyum 8.4181|At Astatin 9.3175|Rn Radon 10.7485|Fr Fransiyum 4.0727|Ra Radyum 5.2784|Ac Aktinyum 5.3802|Th Toryum 6.3067|Pa Protaktinyum 5.8900|U Uranyum 6.1941|Np Neptünyum 6.2657|Pu Plütonyum 6.0258|Am Amerikyum 5.9738|Cm Küriyum 5.9915|Bk Berkelyum 6.1979|Cf Kaliforniyum 6.2817|Es Aynştaynyum 6.3676|Fm Fermiyum 6.52|Md Mendelevyum 6.58|No Nobelyum 6.6262|Lr Lavrensiyum 4.96|Rf Rutherfordiyum 6.01|Db Dubniyum 6.89|Sg Seaborgiyum 7.85|Bh Bohriyum 7.67|Hs Hassiyum 7.57|Mt Meitneriyum 8.29|Ds Darmstadtiyum 9.95|Rg Röntgenyum 10.57|Cn Kopernikyum 11.97|Nh Nihonyum 7.31|Fl Flerovyum 8.6|Mc Moskovyum 5.58|Lv Livermoryum 6.88|Ts Tennesin 7.70|Og Oganesson 8.91`;
+const EVK=96.485, CORE={2:'He',10:'Ne',18:'Ar',36:'Kr',54:'Xe',86:'Rn'};
+const ORDER=['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'], CAP={s:2,p:6,d:10,f:14};
+const EXC={24:'3d5 4s1',29:'3d10 4s1',41:'4d4 5s1',42:'4d5 5s1',44:'4d7 5s1',45:'4d8 5s1',46:'4d10',47:'4d10 5s1',57:'5d1 6s2',58:'4f1 5d1 6s2',64:'4f7 5d1 6s2',78:'4f14 5d9 6s1',79:'4f14 5d10 6s1',89:'6d1 7s2',90:'6d2 7s2',91:'5f2 6d1 7s2',92:'5f3 6d1 7s2',93:'5f4 6d1 7s2',96:'5f7 6d1 7s2',103:'5f14 7s2 7p1'};
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹', sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+function cfgVal(z){
+  let core=0; for(const k of Object.keys(CORE).map(Number)) if(k<z) core=k;
+  let val;
+  if(EXC[z]) val=EXC[z].split(' ').map(t=>[t.slice(0,2),+t.slice(2)]);
+  else{
+    const fill=n=>{const o={};let r=n;for(const s of ORDER){if(r<=0)break;const c=Math.min(CAP[s[1]],r);o[s]=c;r-=c;}return o;};
+    const a=fill(z),b=fill(core); val=[];
+    for(const s of ORDER){const d=(a[s]||0)-(b[s]||0); if(d>0) val.push([s,d]);}
+  }
+  const L='spdf'; val.sort((x,y)=>(+x[0][0]-+y[0][0])||(L.indexOf(x[0][1])-L.indexOf(y[0][1])));
+  return {core,val};
+}
+function config(z){const {core,val}=cfgVal(z); return (core?'['+CORE[core]+'] ':'')+val.map(([s,c])=>s+sup(c)).join(' ');}
+/* electrons per shell (K, L, M, ...): the noble-gas core filled in order, plus the valence subshells */
+function shells(z){
+  let core=0; for(const k of Object.keys(CORE).map(Number)) if(k<z) core=k;
+  const out=[], add=(n,c)=>{while(out.length<n) out.push(0); out[n-1]+=c;};
+  let r=core; for(const sh of ORDER){if(r<=0) break; const c=Math.min(CAP[sh[1]],r); add(+sh[0],c); r-=c;}
+  if(EXC[z]) EXC[z].split(' ').forEach(t=>add(+t[0],+t.slice(2)));
+  else{let a=z; const f={}; for(const sh of ORDER){if(a<=0) break; const c=Math.min(CAP[sh[1]],a); f[sh]=c; a-=c;}
+    let b=core; for(const sh of ORDER){if(b<=0) break; const c=Math.min(CAP[sh[1]],b); f[sh]-=c; b-=c;}
+    Object.entries(f).forEach(([sh,c])=>{if(c>0) add(+sh[0],c);});}
+  return out;
+}
+const SHN='KLMNOPQ';
+const METALLOID=[5,14,32,33,51,52], NONMET=[1,6,7,8,15,16,34], HALO=[9,17,35,53,85];
+const EL=RAW.split('|').map((r,i)=>{
+  const [sym,name,v]=r.split(' '), z=i+1, ie=+v;
+  const period=z<=2?1:z<=10?2:z<=18?3:z<=36?4:z<=54?5:z<=86?6:7;
+  const idx=z-[0,1,3,11,19,37,55,87][period];
+  let group=null, frow=null;
+  if(period===1) group=z===1?1:18;
+  else if(period<=3) group=idx<2?idx+1:idx+11;
+  else if(period<=5) group=idx+1;
+  else if(idx<2) group=idx+1;
+  else if(idx<=16) frow=period===6?'lan':'act';
+  else group=idx-13;
+  const block=frow?'f':(group<=2||z===2)?'s':group<=12?'d':'p';
+  let cat;
+  if(z>=104) cat='Süper ağır element';
+  else if(frow) cat=frow==='lan'?'Lantanit':'Aktinit';
+  else if(group===18) cat='Soy gaz';
+  else if(group===1&&z>1) cat='Alkali metal';
+  else if(group===2) cat='Toprak alkali metal';
+  else if(block==='d') cat='Geçiş metali';
+  else if(HALO.includes(z)) cat='Halojen';
+  else if(METALLOID.includes(z)) cat='Yarı metal';
+  else if(NONMET.includes(z)) cat='Ametal';
+  else cat='Geçiş sonrası metal';
+  return {z,sym,name,ie,period,group,frow,block,bk:block==='s'?'s':block==='p'?'p':'df',cat,pred:z>=104,cfg:config(z),sh:shells(z),orb:cfgVal(z).val,lname:name.toLocaleLowerCase('tr')};
+});
+/* the new order: rising I1, rows of 1 eV */
+const SORTED=[...EL].sort((a,b)=>a.ie-b.ie);
+SORTED.forEach((e,i)=>{e.E=i+1; e.band=Math.floor(e.ie);});
+const BMIN=3, BMAX=24, ROWS={};
+for(let b=BMIN;b<=BMAX;b++) ROWS[b]=[];
+SORTED.forEach(e=>{e.col=ROWS[e.band].length; ROWS[e.band].push(e);});
+/* Pauling electronegativity [11]. '-' = no reliable value (noble gases He-Ar and Rn, Pm, Eu, Yb, Z >= 104).
+   Fr is only bounded (> Cs); Bk-Lr are estimates. The source's precision (1.6 vs 1.60) is kept as written. */
+const ENRAW='2.20 - 0.98 1.57 2.04 2.55 3.04 3.44 3.98 - 0.93 1.31 1.61 1.90 2.19 2.58 3.16 - 0.82 1.00 1.36 1.54 1.63 1.66 1.55 1.83 1.88 1.91 1.90 1.65 1.81 2.01 2.18 2.55 2.96 3.00 0.82 0.95 1.22 1.33 1.6 2.16 1.9 2.2 2.28 2.20 1.93 1.69 1.78 1.96 2.05 2.1 2.66 2.60 0.79 0.89 1.1 1.12 1.13 1.14 - 1.17 - 1.20 1.1 1.22 1.23 1.24 1.25 - 1.27 1.3 1.5 2.36 1.9 2.2 2.20 2.28 2.54 2.00 1.62 2.33 2.02 2.0 2.2 - 0.79 0.9 1.1 1.3 1.5 1.38 1.36 1.28 1.3 1.28 1.3 1.3 1.3 1.3 1.3 1.3 1.3 - - - - - - - - - - - - - - -'.split(' ');
+EL.forEach((e,i)=>{const s=ENRAW[i]; e.en=s==='-'?null:+s; e.enTxt=s; e.enEst=e.z===87||(e.z>=97&&e.z<=103);});
+const EN_N=EL.filter(e=>e.en!=null).length;
+EL.forEach(e=>{if(e.en!=null){e.enRank=1+EL.filter(o=>o.en!=null&&o.en<e.en).length; e.enTie=EL.filter(o=>o!==e&&o.en===e.en).length;}});
+/* electronegativity ladder: rows 0.25 wide; elements without a value form their own row in front */
+const SORTED_EN=[...EL].sort((a,b)=>(b.en==null)-(a.en==null)||(a.en||0)-(b.en||0)||a.z-b.z);
+SORTED_EN.forEach((e,i)=>{e.Ei=i+1;});
+const EBMIN=3, EBMAX=15, EROWS={nd:[]};
+for(let b=EBMIN;b<=EBMAX;b++) EROWS[b]=[];
+SORTED_EN.forEach(e=>{e.eband=e.en==null?'nd':Math.floor(e.en*4+1e-9); e.ecol=EROWS[e.eband].length; EROWS[e.eband].push(e);});
+const ZE={}; {
+  const seq=['nd','sp']; for(let b=EBMIN;b<=EBMAX;b++) seq.push(b);
+  const h=k=>k==='sp'?0.45:k==='nd'?1:(EROWS[k].length?1:0.45); let D=0,acc=0;
+  seq.forEach(k=>D+=h(k)); seq.forEach(k=>{ZE[k]=D/2-(acc+h(k)/2); acc+=h(k);});
+}
+/* single-bond covalent radius in pm [12]; a self-consistent fitted set, Z >= 104 calculated. Ladder rows are 20 pm wide */
+const RRAW='32 46 133 102 85 75 71 63 64 67 155 139 126 116 111 103 99 96 196 171 148 136 134 122 119 116 111 110 112 118 124 121 121 116 114 117 210 185 163 154 147 138 128 125 125 120 128 136 142 140 140 136 133 131 232 196 180 163 176 174 173 172 168 169 168 167 166 165 164 170 162 152 146 137 131 129 122 123 124 133 144 144 151 145 147 142 223 201 186 175 169 170 171 172 166 166 168 168 165 167 173 176 161 157 149 143 141 134 129 128 121 122 136 143 162 175 165 157'.split(' ');
+EL.forEach((e,i)=>{e.r=+RRAW[i];});
+EL.forEach(e=>{e.rRank=1+EL.filter(o=>o.r<e.r).length; e.rTie=EL.filter(o=>o!==e&&o.r===e.r).length;});
+const SORTED_R=[...EL].sort((a,b)=>a.r-b.r||a.z-b.z);
+SORTED_R.forEach((e,i)=>{e.Ri=i+1;});
+const RBMIN=1, RBMAX=11, RROWS={};
+for(let b=RBMIN;b<=RBMAX;b++) RROWS[b]=[];
+SORTED_R.forEach(e=>{e.rband=Math.floor(e.r/20); e.rcol=RROWS[e.rband].length; RROWS[e.rband].push(e);});
+const ZR={}; {
+  const h=b=>RROWS[b].length?1:0.45; let D=0,acc=0;
+  for(let b=RBMIN;b<=RBMAX;b++) D+=h(b);
+  for(let b=RBMIN;b<=RBMAX;b++){ZR[b]=D/2-(acc+h(b)/2); acc+=h(b);}
+}
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+/* melting and boiling points in K at 1 atm [13]. '~' = estimate or prediction, '-' = unknown, 'a-b' = predicted range (drawn at its middle) */
+const MPRAW='13.99 - 453.65 1560 2349 ~3800 63.15 54.36 53.48 24.56 370.944 923 933.47 1687 317.30 388.36 171.6 83.81 336.7 1115 1814 1941 2183 2180 1519 1811 1768 1728 1357.77 692.68 302.9146 1211.40 1090 494 265.8 115.78 312.45 1050 1799 2128 2750 2896 2430 2607 2237 1828.05 1234.93 594.22 429.75 505.08 903.78 722.66 386.85 161.40 301.7 1000 1193 1068 1208 1297 1315 1345 1099 1585 1629 1680 1734 1802 1818 1097 1925 2506 3290 3695 3459 3306 2719 2041.4 1337.33 234.32 577 600.61 544.7 527 - 202 ~281 973 ~1323 2115 1841 1405.3 917 912.5 1449 1613 1323 1173 1133 ~1800 ~1100 ~1100 ~1900 ~2400 - - - - - - - ~283 ~700 ~200 ~670 ~637-780 ~623-823 ~325'.split(' '), BPRAW='20.271 4.222 1603 2742 4200 3915 77.355 90.188 85.03 27.104 1156.090 1363 2743 3538 553.7 717.8 239.11 87.302 1032 1757 3109 3560 3680 2945.15 2334 3134 3200 3003 2835 1180 2673 3106 887 958 332.0 119.735 961 1650 3203 4650 5017 4912 4538 4423 3968 3236 2483 1040 2345 2875 1908 1261 457.4 165.051 944 2118 3737 3716 3403 3347 3273 2173 1802 3546 3396 2840 2873 3141 2223 1469 3675 4876 5731 6203 5900.15 5285 4403 4098 3243 629.88 1746 2022 1837 1235 ~503 211.5 ~950 2010 3471 5061 ~4300 4404 4175.15 3508.15 2880 3383 ~2900 ~1743 ~1269 - - - - ~5800 - - - - - - - ~340 ~1430 ~380 ~1400 ~1035-1135 ~883 ~450'.split(' ');
+EL.forEach((e,i)=>{[['mp',MPRAW[i]],['bp',BPRAW[i]]].forEach(([k,s])=>{
+  const est=s[0]==='~', t=est?s.slice(1):s, r=t.split('-').map(Number);
+  e[k+'Txt']=t; e[k+'Est']=est; e[k]=t==='-'||t===''?null:r.length>1?(r[0]+r[1])/2:r[0];});});
+/* phase changes that do not happen at 1 atm: shown with the value the source gives, and said in words */
+const TNOTE={mp:{16:'Ortorombik (α) kükürt 95,2 °C\'de monoklinik (β) biçime dönüşür; verilen değer kükürdün erime noktasıdır (115,21 °C).',2:'Normal basınçta katılaşmaz; yaklaşık 25 atm basınçta 0,95 K\'de katılaşır.',6:'Normal basınçta erimez, doğrudan buharlaşır (süblimleşir); değer yüksek basınçtaki erime için kestirimdir.',33:'Normal basınçta erimez, 887 K\'de süblimleşir; 1090 K yaklaşık 36 atm basınçtaki erime noktasıdır.'},
+  bp:{6:'Kaynamaz: normal basınçta 3915 K\'de katıdan doğrudan gaza geçer (süblimleşir).',33:'Kaynamaz: normal basınçta 887 K\'de süblimleşir.'}};
+/* a ladder for any quantity: rows of width w, rising front to back; atoms without a value form a front row */
+function mkLadder(val,w,negRow=false){
+  const S=[...EL].sort((a,b)=>(val(b)==null)-(val(a)==null)||(val(a)||0)-(val(b)||0)||a.z-b.z);
+  const bOf=e=>val(e)==null?'nd':negRow&&val(e)<0?'neg':Math.floor(val(e)/w+1e-9), bs=S.filter(e=>val(e)!=null&&!(negRow&&val(e)<0)).map(bOf), lo=Math.min(...bs), hi=Math.max(...bs);
+  const rows={nd:[]}; if(negRow) rows.neg=[]; rng(lo,hi).forEach(b=>rows[b]=[]);
+  const idx=new Map(), at=new Map();
+  S.forEach((e,i)=>{idx.set(e,i+1); const b=bOf(e); at.set(e,[b,rows[b].length]); rows[b].push(e);});
+  const seq=(rows.nd.length?['nd','sp']:[]).concat(negRow&&rows.neg.length?['neg','sp']:[]).concat(rng(lo,hi)), z={};
+  const h=k=>k==='sp'?0.45:k==='nd'?1:(rows[k].length?1:0.45); let D=0,acc=0;
+  seq.forEach(k=>D+=h(k)); seq.forEach(k=>{z[k]=D/2-(acc+h(k)/2); acc+=h(k);});
+  const vals=S.map(val).filter(v=>v!=null), N=vals.length;
+  return {sorted:S, idx, rows, z, seq:seq.filter(k=>k!=='sp'), back:hi, w, N,
+    pos:e=>{const [b,c]=at.get(e); return [c-(rows[b].length-1)/2, z[b]];},
+    rank:e=>1+S.filter(o=>val(o)!=null&&val(o)<val(e)).length, tie:e=>S.filter(o=>o!==e&&val(o)!=null&&val(o)===val(e)).length};
+}
+/* state at 25 °C and 1 atm, read from the melting and boiling points above: gas if it boils by 298,15 K, liquid if it melts by then.
+   Unknown melting point (At, Db-Rg): solid, as predicted. The state is an estimate for elements never made in bulk (Z >= 100),
+   for unknown melting points, and when an estimated deciding value lies within 150 K of room temperature (Fr); C at about 3800 K is surely solid */
+const RT=298.15, near=(v,est)=>est&&Math.abs(v-RT)<150;
+EL.forEach(e=>{let ph, est=e.z>=100;
+  if(e.bp!=null&&e.bp<=RT){ph='g'; est=est||near(e.bp,e.bpEst);}
+  else if(e.mp!=null){ph=e.mp<=RT?'l':'s'; est=est||near(e.mp,e.mpEst)||(ph==='l'&&e.bp==null);}
+  else{ph='s'; est=true;}
+  e.ph=ph; e.phEst=est;});
+/* metal / metalloid / nonmetal / noble gas. Metalloids: the six standard ones plus At and Ts (predicted); Po stays a metal.
+   Borderline cases (Po, At, Ts, Og) are drawn with a dashed edge and explained in the panel */
+const CLS_ML=[5,14,32,33,51,52,85,117], CLS_NM=[1,6,7,8,9,15,16,17,34,35,53], CLSORD=['m','ml','nm','ng'];
+const CLSN={m:'Metal',ml:'Yarı metal',nm:'Ametal',ng:'Soy gaz'}, CLSP={m:'Metaller',ml:'Yarı metaller',nm:'Ametaller',ng:'Soy gazlar'};
+EL.forEach(e=>{e.cls=e.group===18?'ng':CLS_ML.includes(e.z)?'ml':CLS_NM.includes(e.z)?'nm':'m'; e.clsBd=[84,85,117,118].includes(e.z);});
+const clsWord=e=>CLSN[e.cls].toLocaleLowerCase('tr')+(e.clsBd?' (sınır durumu)':'');
+const CLSNOTE={84:'Sınır durumu: bazı kaynaklar polonyumu yarı metal sayar; metal gibi elektrik ilettiği için burada metaldir.',
+  85:'Sınır durumu: halojenler grubundadır, ancak kuramsal hesaplar metalik ya da yarı metalik özellikler öngörür; burada yarı metaldir. Gözle görülecek miktarda hiç üretilmemiştir.',
+  117:'Sınır durumu: sınıfı kuramsal tahmindir; yarı metal benzeri özellikler öngörülür.',
+  118:'Sınır durumu: soy gazlar grubundadır, ancak kuramsal hesaplar oda sıcaklığında katı bir yarı iletken olabileceğini öngörür.',
+  1:'Klasik tabloda 1. grupta, alkali metallerin üstünde durur; ancak bir ametaldir.'};
+const SORTED_CLS=[...EL].sort((a,b)=>CLSORD.indexOf(a.cls)-CLSORD.indexOf(b.cls)||a.z-b.z);
+SORTED_CLS.forEach((e,i)=>{e.Ci=i+1;});
+const PHN={s:'Katı',l:'Sıvı',g:'Gaz'}, phS=e=>PHN[e.ph]+(e.phEst?' (tahmin)':'');
+const PHNOTE={80:'Normal koşullarda sıvı olduğu ölçülmüş iki elementten biridir; diğeri bromdur. Fransiyum, kopernisyum ve flerovyumun da tahminen sıvı olduğu düşünülür.',35:'Normal koşullarda sıvı olduğu ölçülmüş iki elementten biridir; diğeri cıvadır. Fransiyum, kopernisyum ve flerovyumun da tahminen sıvı olduğu düşünülür.',
+  55:'Erime noktası (28,6 °C) oda sıcaklığının yalnızca birkaç derece üstündedir.',31:'Erime noktası (29,8 °C) oda sıcaklığının yalnızca birkaç derece üstündedir; avuç içinde erir.',
+  87:'Erime noktası ölçülmemiştir; kestirimler 8 ile 27 °C arasında değiştiği için oda sıcaklığında sıvı mı katı mı olduğu kesin değildir.',
+  2:'Normal basınçta mutlak sıfıra kadar soğutulsa bile katılaşmaz.'};
+/* state view: solids in front, then liquids, then gases, each group in rows of 17 ordered by Z; a gap between groups */
+const PHORD=['s','l','g'], PHCOL=17, PHH={s:0.45,l:1.25,g:2.05};
+const SORTED_PH=[...EL].sort((a,b)=>PHORD.indexOf(a.ph)-PHORD.indexOf(b.ph)||a.z-b.z);
+SORTED_PH.forEach((e,i)=>{e.Pi=i+1;});
+const PHROWS=[];
+/* group label: measured count, then how many more come from estimates */
+const phLab=r=>`${PHN[r.k]} (${r.n-r.est}${r.est?' + '+r.est+' tahmin':''})`;
+PHORD.forEach(k=>{const g=SORTED_PH.filter(e=>e.ph===k); for(let i=0;i<g.length;i+=PHCOL) PHROWS.push({k,first:i===0,n:g.length,est:g.filter(e=>e.phEst).length,els:g.slice(i,i+PHCOL)});});
+{const seq=[]; PHROWS.forEach((r,i)=>{if(i&&r.first) seq.push(null); seq.push(r);});
+ const h=x=>x?1:0.7; let D=0,acc=0; seq.forEach(x=>D+=h(x)); seq.forEach(x=>{if(x) x.z=D/2-(acc+0.5); acc+=h(x);});}
+PHROWS.forEach(r=>r.els.forEach((e,c)=>{e.phPos=[c-(PHCOL-1)/2,r.z];}));
+const LMP=mkLadder(e=>e.mp,250), LBP=mkLadder(e=>e.bp,500);
+/* electron affinity in eV [14]: energy released when a neutral gas-phase atom takes up one electron. '~' = estimate or calculation, '-' = no value.
+   A negative value means the anion is not bound (noble gases, Be, Mg, N, the Zn group, ...): it cannot be measured, so every one is an estimate.
+   Ladder rows are 0,25 eV wide; the unbound atoms form one row in front of them */
+const EARAW='0.754195 ~-0.5 0.61804922 ~-0.5 0.27972325 1.262122611 ~-0.07 1.46111297 3.4011898 ~-1.2 0.547926 ~-0.4 0.43283 1.3895212 0.746609 2.0771042 3.612725 ~-1.0 0.501459 0.02455 0.17938 0.07554 0.52766 0.67593 ~-0.5 0.153236 0.662255 1.15716 1.23578 ~-0.6 0.301166 1.2326764 0.804486 2.020667 3.363588 ~-1.0 0.485916 0.05206 0.31129 0.43328 0.91740 0.74723 ~0.55 1.04627 1.14289 0.56214 1.30447 ~-0.7 0.38392 1.112070 1.047401 1.970875 3.0590465 ~-0.8 0.4715983 0.14462 0.557546 0.60016 0.10923 0.09749 ~0.129 ~0.162 0.116 0.212 0.13131 0.015 ~0.338 ~0.312 1.029 ~-0.02 0.2388 0.1780 0.328859 0.8165 0.060396 1.077661 1.564057 2.12510 2.308610 ~-0.5 0.320053 0.356721 0.942362 ~1.40 2.41578 ~-0.7 ~0.486 ~0.10 ~0.35 0.60769 ~0.55 0.31497 ~0.48 ~-0.50 ~0.10 ~0.28 ~-1.72 ~-1.01 ~-0.30 ~0.35 ~0.98 ~-2.33 ~-0.31 - - - - - - - ~1.565 - ~0.69 - ~0.366 ~0.776 ~1.719 ~0.080'.split(' ');
+EL.forEach((e,i)=>{const s=EARAW[i], est=s[0]==='~', t=est?s.slice(1):s; e.eaTxt=t; e.eaEst=est; e.ea=t==='-'?null:+t;});
+const LEA=mkLadder(e=>e.ea,0.25,true);
+/* the same ladders cut in degrees Celsius: rows of 250 / 500 °C; columns still rise from absolute zero */
+const toC=v=>v==null?null:v-273.15, LMPC=mkLadder(e=>toC(e.mp),250), LBPC=mkLadder(e=>toC(e.bp),500);
+
+const NOTES={
+1:'Tek elektronu, arada perdeleyici elektron bulunmadan çekirdekle etkileşir. 13,60 eV değeri, Bohr modelinin öngördüğü taban durum enerjisinin (−13,6 eV) mutlak değerine eşittir.',
+2:'Tablodaki en yüksek değerdir. 1s orbitali tamamen doludur ve iki elektron, iki protonlu çekirdeğe çok yakın konumdadır.',
+3:'Yeni bir ana enerji düzeyinin (n = 2) ilk elementidir. 2s elektronu iç 1s elektronlarınca perdelendiğinden değer, helyumun dörtte birinin altına düşer.',
+4:'2s alt kabuğu doludur. Bu nedenle değeri, kendisinden sonra gelen borun değerinden yüksektir.',
+5:'2p elektronu 2s elektronlarından daha yüksek enerjidedir ve onlar tarafından kısmen perdelenir; bu nedenle berilyumdakinden daha kolay uzaklaştırılır.',
+7:'2p alt kabuğu yarı doludur: üç elektron ayrı orbitallerde ve eşleşmemiş durumdadır. Bu düzen, azotun değerini oksijeninkinin üzerine taşır.',
+8:'Dördüncü 2p elektronu bir orbitali başka bir elektronla paylaşır; eşleşmiş elektronlar arasındaki itme, uzaklaştırılmasını kolaylaştırır.',
+9:'Soy gazlar dışındaki en yüksek değerdir. Küçük atom yarıçapı ve yüksek etkin çekirdek yükünün sonucudur.',
+10:'2p alt kabuğu tamamen doludur; tabloda helyumdan sonraki en yüksek değerdir.',
+11:'n = 3 düzeyinin ilk elementidir. 3s elektronu çekirdekten uzaktadır ve on iç elektron tarafından perdelenir.',
+13:'Tek 3p elektronu, magnezyumun dolu 3s çiftinden daha kolay uzaklaştırılır.',
+16:'Eşleşmiş 3p elektronları arasındaki itme, değeri fosforunkinin altına düşürür.',
+29:'Taban durumda 3d alt kabuğu dolu, 4s alt kabuğunda tek elektron bulunur. İyonlaşmada bu 4s elektronu uzaklaştırılır.',
+30:'3d ve 4s alt kabukları doludur; 3d serisinin en yüksek değeridir.',
+31:'Tek 4p elektronu kolayca uzaklaştırılır. Değeri alüminyumunkine çok yakındır (+0,014 eV): araya giren 3d elektronları artan çekirdek yükünü etkin biçimde perdeleyemediğinden grupta beklenen düşüş gerçekleşmez.',
+46:'Taban durumda 5s alt kabuğu boş, 4d alt kabuğu doludur. Değeri komşu elementlerinkinden belirgin biçimde yüksektir.',
+54:'1962 yılında N. Bartlett, ksenonun iyonlaşma enerjisinin O₂ molekülününkine (12,07 eV) yakın olduğunu gözlemleyerek ilk soy gaz bileşiğini sentezlemiştir.',
+55:'Tablodaki en düşük değerdir (3,89 eV). Bu nedenle sıcak yüzeylerde kolayca Cs⁺ iyonuna dönüşür; ikincil iyon kütle spektrometrisinde (SIMS) kullanılan Cs⁺ iyon kaynakları bu özelliğe dayanır.',
+71:'Lantanit serisindeki en düşük değerdir. 4f alt kabuğu doludur; iyonlaşmada tek 5d elektronu uzaklaştırılır.',
+79:'Değeri gümüşünkinden 1,65 eV yüksektir. Göreli etkiler 6s orbitalini büzerek çekirdeğe yaklaştırır; altının sarı rengi de aynı etkiyle açıklanır.',
+80:'Geçiş metalleri arasında ölçülmüş en yüksek değerdir (12. grup bazı tanımlarda geçiş metali sayılmaz). Göreli etkilerle büzülmüş, dolu 6s² alt kabuğu elektronlarını güçlü biçimde tutar.',
+81:'Tek 6p elektronu kolayca uzaklaştırılır; değeri cıvanınkinden 4,33 eV düşüktür.',
+85:'Birinci iyonlaşma enerjisi ilk kez 2013 yılında CERN-ISOLDE tesisinde lazer iyonlaşma spektroskopisiyle ölçülmüştür [2].',
+87:'Değeri sezyumunkinden yüksektir. Göreli etkiler 7s elektronunu çekirdeğe yaklaştırır; bu nedenle tablonun başında fransiyum değil sezyum yer alır.',
+100:'Birinci iyonlaşma enerjisi 2018 yılında tek atomlar üzerinde yüzey iyonlaşması yöntemiyle ölçülmüştür [4].',
+101:'Birinci iyonlaşma enerjisi 2018 yılında tek atomlar üzerinde yüzey iyonlaşması yöntemiyle ölçülmüştür [4].',
+102:'Birinci iyonlaşma enerjisi 2018 yılında lazer spektroskopisiyle, az sayıda atom üzerinde yüksek duyarlıkla ölçülmüştür [5].',
+103:'2015 yılında tek atomlarla yapılan yüzey iyonlaşması deneylerinde 4,96 eV olarak ölçülmüştür [3].',
+112:'Teorik hesaplamalara göre değeri cıvanınkinden yüksektir (≈ 12,0 eV); göreli etkiler bu bölgede daha da belirgindir [6].',
+118:'Oganesson 18. grupta yer almasına karşın tahmini değeri (≈ 8,9 eV) radonunkinden belirgin biçimde düşüktür; oganessonun tipik bir soy gaz gibi davranmayacağı öngörülmektedir.'
+};
+function noteFor(e){
+  const SER={}; ['lan','act'].forEach(k=>{const a=EL.filter(x=>x.frow===k).map(x=>x.ie); SER[k]=fmt(Math.min(...a))+'–'+fmt(Math.max(...a));});
+  if(NOTES[e.z]) return NOTES[e.z];
+  if(e.pred) return 'Bu değer deneysel olarak ölçülmemiştir; göreli kuantum kimyası hesaplamalarına dayanan bir tahmindir [6]. Element yalnızca birkaç atom düzeyinde üretilebilmekte ve kısa sürede bozunmaktadır.';
+  if(e.cat==='Alkali metal') return 'Alkali metal: yeni bir ana enerji düzeyindeki tek s elektronu kolayca uzaklaştırılır.';
+  if(e.cat==='Soy gaz') return 'Soy gaz: değerlik kabuğu tamamen doludur.';
+  if(e.cat==='Toprak alkali metal') return 'Toprak alkali metal: ns² alt kabuğu doludur; değeri aynı periyottaki alkali metalinkinden yüksektir.';
+  if(e.frow==='lan') return 'Lantanitler (La–Lu): çekirdek yükü 14 birim artarken I₁ yalnızca '+SER.lan+' eV aralığında değişir. Seri boyunca dolan 4f alt kabuğu iç bölgede kaldığından en dıştaki 6s elektronlarının bağlanma enerjisini az etkiler.';
+  if(e.frow==='act') return 'Aktinitler (Ac–Lr): değerler '+SER.act+' eV aralığındadır. Fm, Md ve Lr değerleri az sayıda atom üzerinde yapılan ölçümlere dayanır; belirsizlikleri diğer elementlerinkinden yüksektir.';
+  return '';
+}
+
+/* ================= HELPERS ================= */
+const fmt=(v,d=2)=>v.toFixed(d).replace('.',',');
+const cite=t=>t.replace(/\[(\d+)\]/g,(m,n)=>`<button type="button" class="cite" data-ref="${n}" aria-label="Kaynak ${n}">[${n}]</button>`);
+const evS=e=>e.pred?'≈ '+fmt(e.ie,1):Math.floor(Math.round(e.ie*100)/100)!==Math.floor(e.ie)?fmt(e.ie,4):fmt(e.ie,2);
+const kjS=e=>(e.pred?'≈ ':'')+Math.round(e.ie*EVK);
+const bandS=b=>b+'–'+(b+1)+' eV';
+const bandE=b=>b==='nd'?'Değer yok':'χ '+fmt(b/4)+'–'+fmt((b+1)/4);
+const enS=e=>e.en==null?'—':e.z===87?'> 0,79':(e.enEst?'≈ ':'')+e.enTxt.replace('.',',');
+const enWord=e=>e.en==null?'değer yok':enS(e);
+const eaF=(v,d)=>(v<0?'−':'')+fmt(Math.abs(v),d);
+const eaS=e=>e.ea==null?'—':e.eaEst?'≈ '+eaF(e.ea,Math.max(1,(e.eaTxt.split('.')[1]||'').length)):eaF(e.ea,3);
+const eaT=e=>e.ea==null?'—':(e.eaEst?'≈ ':'')+eaF(e.ea,2);
+const eaWord=e=>e.ea==null?'değer yok':eaS(e)+' eV';
+const bandR=b=>b*20+'–'+(b+1)*20+' pm';
+const rS=e=>(e.pred?'≈ ':'')+e.r;
+/* temperature: panel keeps the source precision; tiles round to whole kelvin */
+const tS=(e,k)=>e[k]==null?'—':(e[k+'Est']?'≈ ':'')+e[k+'Txt'].replace('-','–').replace('.',',');
+const tT=(e,k)=>e[k]==null?'—':(e[k+'Est']?'≈ ':'')+(UNIT==='C'?cS(e,k):e[k+'Txt'].includes('-')?e[k+'Txt'].replace('-','–'):Math.round(e[k]));
+const cS=(e,k)=>{const c=v=>{const x=Math.round(v-273.15); return (x<0?'−':'')+Math.abs(x);}; const t=e[k+'Txt']; return t.includes('-')?t.split('-').map(Number).map(c).join('–'):c(e[k]);};
+/* Celsius with the precision of the source value in kelvin (Ga 302,9146 K -> 29,7646 °C) */
+const neg=x=>(x<0?'−':'')+String(Math.abs(x)).replace('.',',');
+const cP=(e,k)=>{const t=e[k+'Txt']; if(t.includes('-')) return cS(e,k); const d=(t.split('.')[1]||'').length, x=+(e[k]-273.15).toFixed(d); return neg(Object.is(x,-0)?0:x).replace(/,(\d+)$/,(m,f)=>','+f.padEnd(d,'0'));};
+const tU=(e,k)=>e[k]==null?'—':UNIT==='C'?(e[k+'Est']?'≈ ':'')+cP(e,k)+' °C':tS(e,k)+' K';
+const tWord=(e,k)=>e[k]==null?'değer yok':tU(e,k);
+const fmtC=x=>(x<0?'−':'')+Math.abs(x), cRange=(a,b)=>fmtC(a)+(a<0||b<0?' – ':'–')+fmtC(b)+' °C';
+const posS=e=>e.frow?`${e.frow==='lan'?'Lantanit':'Aktinit'} serisi, ${e.period}. periyot`:`${e.group}. grup, ${e.period}. periyot`;
+const posShort=e=>e.frow?`${e.frow==='lan'?'Lantanit':'Aktinit'}, ${e.period}. periyot`:`${e.group}. grup, ${e.period}. periyot`;
+const blkS=e=>[57,71,89,103].includes(e.z)?'f‑sırası (3. grup)':e.block+'‑bloğu';
+const probe=document.createElement('i'); probe.style.display='none'; document.body.appendChild(probe);
+const css=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color;};
+function lum(c){const m=c.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*m[0]+.7152*m[1]+.0722*m[2];}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let COL={}, DARK=false, LAYOUT='ladder', T=null, SEL=null, PROP='ie', UNIT='K', CMODE='blk';
+function readColors(){COL={cm:css('--clm'),cml:css('--clml'),cnm:css('--clnm'),cng:css('--clng'),phs:css('--phs'),phl:css('--phl'),phg:css('--phg'),s:css('--cs'),p:css('--cp'),df:css('--cdf'),mute:css('--mute'),ink:css('--ink'),ink2:css('--ink2'),plinth:css('--plinth'),bg:css('--bg')}; DARK=lum(COL.bg)<0.2;}
+const below=e=>T==null||e.ie<T;
+
+/* ================= THRESHOLDS ================= */
+const THR=[
+  {t:4.5,lab:'4,5 eV',k:'Yüzey iyonlaşması',d:'Sıcak tungsten yüzeyinin iş fonksiyonu φ ≈ 4,5 eV\'tur [10]. I₁ değeri φ\'den küçük olan atomlar yüzeyden büyük olasılıkla pozitif iyon olarak ayrılır; termal iyonlaşma kütle spektrometrisi ve yüzey iyon kaynakları bu ilkeye dayanır. Verim eşikte birden sıfıra inmez, I₁ arttıkça üstel olarak azalır; I₁ değeri 4,96 eV olan lavrensiyum da bu yöntemle ölçülmüştür [3].'},
+  {t:8,lab:'8 eV',k:'ICP-MS',d:'Argonla çalışan indüktif eşleşmiş plazmada (ICP, ≈ 7500 K) I₁ değeri 8 eV\'un altında olan her elementin iyonlaşma derecesi %90\'ı aşar. I₁ arttıkça iyonlaşma oranı ve ölçüm duyarlığı düşer; arsenik, selenyum ve halojenler bu nedenle daha güç ölçülür [7].'},
+  {t:10,lab:'10 eV',k:'Güneş taç küresi (FIP etkisi)',d:'I₁ değeri yaklaşık 10 eV\'un altında olan “düşük FIP” elementleri, Güneş\'in taç küresinde ve güneş rüzgârında fotosferdeki bolluklarına göre yaklaşık 3–4 kat zenginleşir [8]. Tabloda sınır 10,00 eV olarak alınmıştır.'},
+  {t:13.598,lab:'13,6 eV',k:'Yıldızlararası ortam',d:'Nötr hidrojen, 13,6 eV\'un üzerindeki fotonları soğurur. Bu nedenle nötr hidrojen bölgelerinde I₁ değeri 13,6 eV\'un altında olan elementler (C, Mg, Si, Fe…) tek kez iyonlaşmış, daha yüksek olanlar (N, O, Ar…) nötr bulunur [9].'}
+];
+const countBelow=t=>EL.filter(e=>e.ie<t).length;
+
+/* ================= 3D MODEL ================= */
+const stage=document.getElementById('stage'), tip=document.getElementById('tip');
+const K=0.3, W0=0.84;
+const ZC={}; {
+  const h=b=>ROWS[b].length?1:0.45; let D=0,acc=0;
+  for(let b=BMIN;b<=BMAX;b++) D+=h(b);
+  for(let b=BMIN;b<=BMAX;b++){ZC[b]=D/2-(acc+h(b)/2); acc+=h(b);}
+}
+const posLadder=e=>[e.col-(ROWS[e.band].length-1)/2, ZC[e.band]];
+const posLadderEN=e=>[e.ecol-(EROWS[e.eband].length-1)/2, ZE[e.eband]];
+/* column height: I1 (K per eV) or Pauling chi (KEN per unit; F at 3.98 stands about as tall as He). No value: a flat tile */
+const posLadderR=e=>[e.rcol-(RROWS[e.rband].length-1)/2, ZR[e.rband]];
+/* radius: KR per pm. Every atom is 30-230 pm, so all columns are tall; a lower scale and a steeper camera keep the rows behind visible */
+/* temperature: one scale (KT per K) for melting and boiling, so switching between them shows the liquid range; gases keep a visible sliver */
+/* electron affinity: columns rise from a floor at EA0 = −2,5 eV, so the unbound atoms (EA < 0) stay below a plane at 0 eV */
+const EA0=-2.5, KEA=1.1, KEN=1.75, KR=0.024, KT=0.0012, hT=v=>v==null?0.06:Math.max(0.05,v*KT);
+/* class view: steps fall in metallic character from metals to noble gases; a symbol, not a measurement */
+const CLH={m:0.45,ml:1.0,nm:1.55,ng:2.1};
+const hOf=e=>PROP==='cls'?CLH[e.cls]:PROP==='ph'?PHH[e.ph]:PROP==='en'?(e.en==null?0.06:e.en*KEN):PROP==='ea'?(e.ea==null?0.06:Math.max(0.05,Math.abs(e.ea)*KEA)):PROP==='r'?e.r*KR:PROP==='mp'?hT(e.mp):PROP==='bp'?hT(e.bp):e.ie*K;
+/* column base: the floor, except in the electron affinity view where columns hang from or stand on the 0 eV plane */
+const yOf=e=>PROP!=='ea'?0:-EA0*KEA+(e.ea!=null&&e.ea<0?e.ea*KEA:0);
+const LK=()=>(PROP==='mp'||PROP==='bp')&&UNIT==='C'?PROP+'C':PROP;
+const lp=u=>({ie:u.pli,en:u.ple,ea:u.pla,r:u.plr,mp:u.plm,bp:u.plb,mpC:u.plmc,bpC:u.plbc,ph:u.plp,cls:u.plcl})[LK()];
+const ordIdx=e=>PROP==='cls'?e.Ci:PROP==='ph'?e.Pi:PROP==='en'?e.Ei:PROP==='ea'?LEA.idx.get(e):PROP==='r'?e.Ri:PROP==='mp'?LMP.idx.get(e):PROP==='bp'?LBP.idx.get(e):e.E;
+/* ladders of the alternative quantities: rows front to back, row label, label height, and the back row (ruler beside it) */
+const LAD={
+  en:{rows:EROWS,z:ZE,seq:['nd'].concat(rng(EBMIN,EBMAX)),lab:bandE,y:k=>k==='nd'?0.3:k/4*KEN+0.3,back:EBMAX},
+  ea:{...LEA,lab:k=>k==='nd'?'Değer yok':k==='neg'?'0 eV altı':eaF(k*0.25,2)+'–'+eaF((k+1)*0.25,2)+' eV',y:k=>k==='nd'||k==='neg'?-EA0*KEA+0.3:(k*0.25-EA0)*KEA+0.3},
+  r:{rows:RROWS,z:ZR,seq:rng(RBMIN,RBMAX),lab:bandR,y:k=>k*20*KR+0.3,back:RBMAX},
+  mp:{...LMP,lab:k=>k==='nd'?'Değer yok':k*250+'–'+(k+1)*250+' K',y:k=>k==='nd'?0.3:k*250*KT+0.3},
+  bp:{...LBP,lab:k=>k==='nd'?'Değer yok':k*500+'–'+(k+1)*500+' K',y:k=>k==='nd'?0.3:k*500*KT+0.3},
+  mpC:{...LMPC,lab:k=>k==='nd'?'Değer yok':cRange(Math.max(k*250,-273),(k+1)*250),y:k=>k==='nd'?0.3:Math.max(0,k*250+273.15)*KT+0.3},
+  /* state rows are left-aligned blocks of full width (full); only a group's first row carries its label */
+  ph:{rows:Object.fromEntries(PHROWS.map((r,i)=>[i,r.els])),z:Object.fromEntries(PHROWS.map((r,i)=>[i,r.z])),seq:PHROWS.map((r,i)=>i),full:PHCOL,
+    lab:i=>PHROWS[i].first?phLab(PHROWS[i]):null,y:i=>PHH[PHROWS[i].k]+0.3,back:PHROWS.length-1},
+  bpC:{...LBPC,lab:k=>k==='nd'?'Değer yok':cRange(Math.max(k*500,-273),(k+1)*500),y:k=>k==='nd'?0.3:Math.max(0,k*500+273.15)*KT+0.3}};
+const isND=e=>(PROP==='en'&&e.en==null)||(PROP==='ea'&&e.ea==null)||((PROP==='mp'||PROP==='bp')&&e[PROP]==null);
+const ndCol=()=>mixRGB(COL.bg,COL.ink2,0.14);
+function posClassic(e){
+  if(e.frow){const i=e.z-(e.frow==='lan'?57:89);return [i+3-9.5,e.frow==='lan'?4.75:5.85];}
+  return [e.group-9.5,e.period-4];
+}
+const EXT={ladder:{w:31.5,d:20.5,z:0}, classic:{w:21,d:13,z:0.95}};
+const CAMS={
+  ladder:{persp:{d:[-0.36,0.85,1],t:[0,1.6,1.4],k:38},top:{d:[0,1,0.03],t:[-0.9,0,0.35],k:37},front:{d:[0,0.3,1],t:[0,2.5,0],k:38}},
+  classic:{persp:{d:[-0.5,0.62,0.95],t:[-0.9,2,0.9],k:29.5},top:{d:[0,1,0.04],t:[-0.4,0,0.9],k:28},front:{d:[0,0.32,1],t:[-0.9,2,0.9],k:29.5}}
+};
+const CAMR={ladder:{persp:{d:[-0.3,1.25,1],t:[0,1.6,1.4],k:38},front:{d:[0,0.55,1],t:[0,2,0],k:38}},classic:{persp:{d:[-0.42,1.15,0.85],t:[-0.9,2,0.9],k:29.5},front:{d:[0,0.62,1],t:[-0.9,2,0.9],k:29.5}}};
+let rulL=null, rulC=null, ok3d=false, renderer, scene, camera, controls, plinth, plates, platesX={}, outline, thrG, labL=null, labC=null, meshes=[], dirty=true, grow=null, fly=null, lay=null, curView='persp';
+const TEX=new Map();
+const cr=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+const mixRGB=(a,b,t)=>{const A=a.match(/[\d.]+/g).map(Number),B=b.match(/[\d.]+/g).map(Number);return `rgb(${[0,1,2].map(i=>Math.round(A[i]+(B[i]-A[i])*t)).join(',')})`;};
+/* face colour: the class ink; a theoretical value is only a light wash of it (drawn, not printed solid) */
+/* colour key: electron block, or the state at room temperature */
+/* class view, pulled apart: the four sections sit side by side with their classic group columns, as in the 2D class table */
+const CLX=(()=>{
+  const secs=[{k:'m',cols:rng(1,17)},{k:'ml',cols:rng(13,17)},{k:'nm',cols:[1,14,15,16,17]},{k:'ng',cols:[18]}];
+  let x=0; const map={}, ext={};
+  secs.forEach((sc,i)=>{if(i) x+=1.8; const m={}; sc.cols.forEach((c,j)=>{if(j&&c!==sc.cols[j-1]+1) x+=0.5; m[c]=x; x+=1;}); map[sc.k]=m; ext[sc.k]=[m[sc.cols[0]],x-1];});
+  const mid=(x-1)/2; Object.values(map).forEach(m=>Object.keys(m).forEach(c=>{m[c]-=mid;})); Object.values(ext).forEach(r=>{r[0]-=mid; r[1]-=mid;});
+  return {map,ext};})();
+const posCls=e=>{const m=CLX.map[e.cls]; if(e.frow) return [m[e.z-(e.frow==='lan'?57:89)+3],e.frow==='lan'?4.75:5.85]; return [m[e.group],e.period-4];};
+/* colour key: the class and state views have their own colours; the numeric views follow the colour selector */
+const clsCol=()=>PROP==='cls'||(CMODE==='cls'&&PROP!=='ph');
+const ck=e=>PROP==='ph'?'ph'+e.ph:clsCol()?'c'+e.cls:e.bk;
+/* hatched and washed: a theoretical value, or (in the state colouring) a state read from an estimate */
+/* the short value printed on a tile or cell */
+const valT=e=>PROP==='cls'?CLSN[e.cls].toLocaleLowerCase('tr'):PROP==='ph'?PHN[e.ph].toLocaleLowerCase('tr'):PROP==='en'?enS(e):PROP==='ea'?eaT(e):PROP==='r'?rS(e):PROP==='mp'||PROP==='bp'?tT(e,PROP):evS(e);
+/* hatched = not a measurement (prediction, estimate or calculation), in every view */
+const hat=e=>e.pred||(PROP==='ph'&&e.phEst)||(PROP==='ea'&&e.eaEst)||(PROP==='en'&&e.enEst)||((PROP==='mp'||PROP==='bp')&&e[PROP+'Est'])||(PROP==='r'&&[2,10,18].includes(e.z));
+function faceCol(e,off){const base=off?COL.mute:COL[ck(e)]; return hat(e)?mixRGB(COL.bg,base,off?0.55:0.3):base;}
+/* label colour: whichever of near-black or white reads better on that face */
+const textOn=col=>{const L=lum(col); return cr(L,1)>=cr(L,lum('rgb(29,27,23)'))?'#ffffff':'#1d1b17';};
+function topTex(e,off){
+  const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d');
+  const f=w=>w+' "Atkinson Hyperlegible Next", system-ui, sans-serif';
+  if(isND(e)){
+    /* no electronegativity value: a pale tile with a dashed edge, drawn like an empty cell on the paper */
+    g.fillStyle=ndCol(); g.fillRect(0,0,128,128);
+    g.strokeStyle=COL.ink2; g.globalAlpha=.6; g.lineWidth=4; g.setLineDash([10,8]); g.strokeRect(4,4,120,120); g.setLineDash([]);
+    g.globalAlpha=.85; g.fillStyle=COL.ink2; g.textBaseline='middle';
+    g.font=f((e.pred?'italic ':'')+'600 '+(e.sym.length>1?46:52)+'px'); g.textAlign='center'; g.fillText(e.sym,64,62);
+    g.font=f('500 23px'); g.textAlign='right'; g.fillText(e.z,120,19);
+    const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+  }
+  const base=off?COL.mute:COL[ck(e)], col=faceCol(e,off);
+  g.fillStyle=col; g.fillRect(0,0,128,128);
+  if(hat(e)){
+    g.save(); g.strokeStyle=off?mixRGB(COL.mute,COL.ink2,0.35):base; g.globalAlpha=.4; g.lineWidth=6;
+    for(let x=-128;x<256;x+=30){g.beginPath(); g.moveTo(x,128); g.lineTo(x+128,0); g.stroke();}
+    g.globalAlpha=1; g.lineWidth=7; g.strokeRect(3.5,3.5,121,121); g.restore();
+  }
+  if(clsCol()&&e.clsBd){g.save(); g.strokeStyle=textOn(col); g.globalAlpha=.8; g.lineWidth=3; g.strokeRect(2.5,2.5,123,123); g.lineWidth=2.5; g.strokeRect(8.5,8.5,111,111); g.restore();}
+  g.fillStyle=textOn(col); if(off) g.globalAlpha=.72;
+  g.textBaseline='middle';
+  g.font=f((e.pred?'italic ':'')+'600 '+(e.sym.length>1?48:54)+'px'); g.textAlign='center'; g.fillText(e.sym,64,64);
+  g.globalAlpha=off?.62:.85; g.font=f('500 23px');
+  if(PROP==='ie'){g.textAlign='left'; g.fillText(e.E,8,19);} g.textAlign='right'; g.fillText(e.z,120,19);
+  g.textAlign='center'; g.fillText(valT(e),64,108);
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+function tex(e,off){const k=e.z+(off?'o':'n')+PROP+UNIT+CMODE; let t=TEX.get(k); if(!t){t=topTex(e,off); TEX.set(k,t);} return t;}
+function sprite(text,size,color,bg){
+  const c=document.createElement('canvas'), g=c.getContext('2d'), f='500 46px "Atkinson Hyperlegible Next", system-ui, sans-serif';
+  g.font=f; const w=Math.ceil(g.measureText(text).width)+(bg?28:14); c.width=w; c.height=64;
+  if(bg){g.fillStyle=bg; g.globalAlpha=.88; g.beginPath(); if(g.roundRect) g.roundRect(0,4,w,58,10); else g.rect(0,4,w,58); g.fill(); g.globalAlpha=1;}
+  g.font=f; g.fillStyle=color; g.textBaseline='middle'; g.fillText(text,bg?14:7,34);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+  s.scale.set(size*w/64,size,1); return s;
+}
+function disposeTree(g){g.traverse(o=>{if(o.material){if(o.material.map) o.material.map.dispose(); o.material.dispose();} if(o.geometry) o.geometry.dispose();});}
+function ruler(c,labelsRight){
+  /* the state view has no quantity to measure: no ruler */
+  if(PROP==='ph'||PROP==='cls') return new THREE.Group();
+  const P=PROP, T_=P==='mp'||P==='bp', A_=P==='ea', o=A_?-EA0:0, top=P==='en'||A_?4:P==='r'?250:P==='mp'?4000:P==='bp'?6000:25, st=P==='en'?1:P==='r'?50:T_?1000:5, k=P==='en'?KEN:A_?KEA:P==='r'?KR:T_?KT:K;
+  const r=new THREE.Group(), pts=[new THREE.Vector3(0,0,0),new THREE.Vector3(0,(top+o)*k,0)], sx=labelsRight?1:-1;
+  /* in Celsius the scale still starts at absolute zero: the bottom tick reads −273 °C, then every 1000 °C */
+  const ticks=[];
+  if(T_&&UNIT==='C'){ticks.push([0,'−273 °C']); for(let v=1000;v+273.15<=top;v+=1000) ticks.push([v+273.15,v+' °C']);}
+  else if(A_) for(let v=-2;v<=top;v++) ticks.push([v+o,(v<0?'−':'')+Math.abs(v)+' eV']);
+  else for(let v=0;v<=top;v+=st) ticks.push([v,P==='en'?'χ '+v:P==='r'?v+' pm':T_?v+' K':v+' eV']);
+  ticks.forEach(([v,lab])=>{
+    pts.push(new THREE.Vector3(0,v*k,0),new THREE.Vector3(0.3*sx,v*k,0));
+    const s=sprite(lab,0.5,c); s.position.set(sx*(0.45+s.scale.x/2),v*k,0); r.add(s);
+  });
+  r.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:new THREE.Color(c)})));
+  return r;
+}
+function build(){
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  stage.prepend(renderer.domElement);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(34,1,0.5,400);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xa8a49c,0.55));
+  const sun=new THREE.DirectionalLight(0xffffff,0.42); sun.position.set(-8,34,12); sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-22,right:22,top:20,bottom:-20,near:1,far:80});
+  sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias=-0.0006; scene.add(sun);
+  const fill=new THREE.DirectionalLight(0xffffff,0.12); fill.position.set(14,8,-6); scene.add(fill);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(90,90).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:.1}));
+  ground.position.y=-0.082; ground.receiveShadow=true; scene.add(ground);
+  plinth=new THREE.Mesh(new THREE.BoxGeometry(19.6,0.3,11.6),new THREE.MeshStandardMaterial({roughness:.95}));
+  plinth.position.set(0,-0.15,0.95); plinth.receiveShadow=true; scene.add(plinth);
+  plates=new THREE.Group(); const pm=new THREE.MeshStandardMaterial({roughness:.95});
+  for(let b=BMIN;b<=BMAX;b++){const n=ROWS[b].length; if(!n) continue; const p=new THREE.Mesh(new THREE.BoxGeometry(n+0.2,0.08,0.96),pm); p.position.set(0,-0.04,ZC[b]); p.receiveShadow=true; plates.add(p);}
+  scene.add(plates);
+  Object.entries(LAD).forEach(([key,L])=>{const g=new THREE.Group();
+    L.seq.forEach(k=>{const n=L.full||L.rows[k].length; if(!L.rows[k].length) return; const p=new THREE.Mesh(new THREE.BoxGeometry(n+0.2,0.08,0.96),pm); p.position.set(0,-0.04,L.z[k]); p.receiveShadow=true; g.add(p);});
+    g.visible=false; platesX[key]=g; scene.add(g);});
+  {const g=new THREE.Group(); Object.entries(CLX.ext).forEach(([k,[x0,x1]])=>{const z1=k==='m'?6.4:3.55, b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0+1.3,0.3,z1+3.55),pm); b.position.set((x0+x1)/2,-0.15,(z1-3.55)/2); b.receiveShadow=true; g.add(b);});
+   g.visible=false; platesX.cls=g; scene.add(g);}
+  const geo=new THREE.BoxGeometry(W0,1,W0); geo.translate(0,0.5,0); const edgeGeo=new THREE.EdgesGeometry(geo);
+  EL.forEach(e=>{
+    const side=new THREE.MeshStandardMaterial({roughness:.6}), top=new THREE.MeshStandardMaterial({roughness:.65});
+    const m=new THREE.Mesh(geo,[side,side,top,side,side,side]);
+    m.userData={e,h:hOf(e),pli:posLadder(e),ple:posLadderEN(e),pla:LEA.pos(e),plr:posLadderR(e),plm:LMP.pos(e),plb:LBP.pos(e),plmc:LMPC.pos(e),plbc:LBPC.pos(e),plp:e.phPos,plcl:posCls(e),pc:posClassic(e)};
+    const p=lp(m.userData); m.userData.y1=0; m.position.set(p[0],0,p[1]); m.receiveShadow=true; m.scale.y=reduce?m.userData.h:0.001;
+    if(e.pred){const ed=new THREE.LineSegments(edgeGeo,new THREE.LineBasicMaterial()); m.add(ed); m.userData.edge=ed;}
+    e.mesh=m; meshes.push(m); scene.add(m);
+  });
+  outline=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W0+0.12,1,W0+0.12).translate(0,0.5,0)),new THREE.LineBasicMaterial());
+  scene.add(outline);
+  thrG=new THREE.Group();
+  const pg=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);
+  thrG.add(new THREE.Mesh(pg,new THREE.MeshBasicMaterial({transparent:true,opacity:.06,depthWrite:false,side:THREE.DoubleSide})));
+  thrG.add(new THREE.LineSegments(new THREE.EdgesGeometry(pg),new THREE.LineBasicMaterial({transparent:true,opacity:.55})));
+  thrG.visible=false; scene.add(thrG);
+  ok3d=true;
+  renderer.domElement.addEventListener('webglcontextlost',ev=>{ev.preventDefault(); ok3d=false; const b=document.querySelector('#mode [data-m=d3]'); b.disabled=true; b.title='3D görünüm kullanılamıyor'; setMode('flat');});
+  buildLabels();
+  if(THREE.OrbitControls){
+    controls=new THREE.OrbitControls(camera,renderer.domElement);
+    Object.assign(controls,{enableDamping:true,dampingFactor:.08,minDistance:6,maxDistance:170,maxPolarAngle:Math.PI*0.49});
+    controls.addEventListener('change',()=>dirty=true);
+    controls.addEventListener('start',()=>{userCam=true; fly=null;});
+  }
+  resize(); fitCamera('persp',false);
+  new ResizeObserver(()=>requestAnimationFrame(()=>resize())).observe(stage);
+  grow={t0:performance.now(),done:reduce};
+  requestAnimationFrame(loop);
+}
+function buildLabels(){
+  [labL,labC].forEach(g=>{if(g){scene.remove(g); disposeTree(g);}});
+  const c=COL.ink2; labL=new THREE.Group(); labC=new THREE.Group();
+  /* label sits at the row's left end, at the height of the band floor: every row in front is lower, so it is never hidden */
+  /* labels share one right edge (left of the widest row) so they read as a column; a faint leader runs to each row's start */
+  const LN=PROP==='ie'?Math.max(...Object.values(ROWS).map(r=>r.length)):PROP==='cls'?1:Math.max(...LAD[LK()].seq.map(k=>LAD[LK()].full||LAD[LK()].rows[k].length));
+  const X0=-(LN-1)/2-W0/2-0.25, lead=[];
+  const band=(txt,n,y,z)=>{const s=sprite(txt,0.6,COL.ink,COL.bg); s.userData.band=1; s.position.set(X0-s.scale.x/2,y,z); labL.add(s);
+    const xs=-(n-1)/2-W0/2-0.06; if(xs-X0>0.4) lead.push(new THREE.Vector3(X0+0.08,y,z),new THREE.Vector3(xs,y,z));};
+  if(PROP==='cls'){
+    Object.entries(CLX.ext).forEach(([k,[x0,x1]])=>{const s=sprite(`${CLSP[k]} (${EL.filter(e=>e.cls===k).length})`,0.6,COL.ink,COL.bg); /* titles stand at each section's front edge, where no column can hide them */ s.position.set(Math.max((x0+x1)/2,x0-0.5+s.scale.x/2),0.35,(k==='m'?6.4:3.55)+0.75); labL.add(s);});
+    rulL=new THREE.Group();
+  } else if(PROP!=='ie'){const L=LAD[LK()];
+    L.seq.forEach(k=>{const n=L.full||L.rows[k].length, t=L.lab(k); if(L.rows[k].length&&t) band(t,n,L.y(k),L.z[k]);});
+    rulL=ruler(COL.ink,true); rulL.position.set((L.rows[L.back].length-1)/2+W0/2+1.2,0,L.z[L.back]);
+  } else {
+    for(let b=BMIN;b<=BMAX;b++) if(ROWS[b].length) band(bandS(b),ROWS[b].length,b*K+0.3,ZC[b]);
+    rulL=ruler(COL.ink,true); rulL.position.set(W0/2+1.2,0,ZC[BMAX]);
+  }
+  labL.add(rulL);
+  if(lead.length){const ld=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lead),new THREE.LineBasicMaterial({color:new THREE.Color(COL.ink2),transparent:true,opacity:.3})); ld.userData.band=1; labL.add(ld);}
+  for(let g=1;g<=18;g++){const s=sprite(String(g),0.5,c); s.position.set(g-9.5,0.3,-3.95); labC.add(s);}
+  for(let p=1;p<=7;p++){const s=sprite(String(p),0.5,c); s.position.set(-9.35,0.3,p-4); labC.add(s);}
+  const l1=sprite('Lantanitler',0.44,c); l1.position.set(-8.4,0.3,4.75);
+  const l2=sprite('Aktinitler',0.44,c); l2.position.set(-8.4,0.3,5.85);
+  labC.add(l1,l2);
+  rulC=ruler(COL.ink,false); rulC.position.set(-10.3,0,-4.4); labC.add(rulC);
+  scene.add(labL,labC); showDecor();
+}
+function showDecor(){
+  if(!ok3d) return; const idle=!lay;
+  plates.visible=idle&&LAYOUT==='ladder'&&PROP==='ie'; Object.entries(platesX).forEach(([k,g])=>{g.visible=idle&&LAYOUT==='ladder'&&LK()===k;}); plinth.visible=idle&&LAYOUT==='classic';
+  if(labL){labL.visible=idle&&LAYOUT==='ladder'; labL.children.forEach(o=>{if(o.userData.band) o.visible=curView!=='front';});} if(labC) labC.visible=idle&&LAYOUT==='classic';
+  if(rulL){rulL.visible=rulC.visible=curView!=='top';}
+  /* no cast shadows in the plan view: seen from above they read as grey ghost blocks */
+  meshes.forEach(m=>m.castShadow=curView!=='top');
+  dirty=true;
+}
+function paint(){
+  if(!ok3d) return;
+  meshes.forEach(m=>{
+    const e=m.userData.e, off=PROP==='ie'&&!below(e), [side,,top]=m.material;
+    side.color.set(isND(e)?ndCol():faceCol(e,off));
+    const t=tex(e,off); if(top.map!==t){const had=!!top.map; top.map=t; if(!had) top.needsUpdate=true;}
+    /* predictions are opaque: transparency mixed the colours behind into false categories */
+    if(m.userData.edge) m.userData.edge.material.color.set(isND(e)?mixRGB(COL.bg,COL.ink2,0.5):off?mixRGB(COL.mute,COL.ink2,0.35):COL[ck(e)]);
+    m.castShadow=curView!=='top';
+  });
+  updateThr(); dirty=true;
+}
+function updateThr(){
+  if(!ok3d) return;
+  /* the threshold is an I1 value: its plane has no place on the electronegativity scale (muting still applies) */
+  /* in the electron affinity view the same plane marks 0 eV */
+  const zp=PROP==='ea'; thrG.visible=(T!=null&&PROP==='ie')||zp; if(!thrG.visible){dirty=true; return;}
+  /* on the electron affinity ladder the plane covers only the steps, with a small margin */
+  let x=EXT[LAYOUT], cx=0;
+  if(zp&&LAYOUT==='ladder'){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; meshes.forEach(m=>{const [px,pz]=m.userData.pla; x0=Math.min(x0,px); x1=Math.max(x1,px); z0=Math.min(z0,pz); z1=Math.max(z1,pz);});
+    x={w:x1-x0+1.8,d:z1-z0+1.8,z:(z0+z1)/2}; cx=(x0+x1)/2;}
+  thrG.children[0].material.opacity=zp?.13:.06;
+  thrG.position.set(cx,zp?-EA0*KEA:T*K,x.z); thrG.scale.set(x.w,1,x.d); dirty=true;
+}
+function theme(){
+  readColors();
+  if(!ok3d) return;
+  TEX.forEach(t=>t.dispose()); TEX.clear();
+  meshes.forEach(m=>{m.material[2].map=null;});
+  plinth.material.color.set(COL.plinth); plates.children[0].material.color.set(COL.plinth);
+  outline.material.color.set(COL.ink);
+  thrG.children.forEach(o=>o.material.color.set(COL.ink));
+  buildLabels(); paint();
+}
+const V3=a=>new THREE.Vector3(a[0],a[1],a[2]);
+/* camera framing: keep each view's viewing direction, then solve target and distance so that every column
+   (at its destination in the current layout) and every label fills the stage with a fixed margin, whatever its shape */
+let FIT=null, userCam=false;
+function fitPoints(v){
+  const pts=[], r=W0/2;
+  meshes.forEach(m=>{const u=m.userData, p=LAYOUT==='ladder'?lp(u):u.pc;
+    for(const y of [u.y1||0,(u.y1||0)+u.h]) for(const dx of [-r,r]) for(const dz of [-r,r]) pts.push(new THREE.Vector3(p[0]+dx,y,p[1]+dz));});
+  if(LAYOUT==='classic') for(const x of [-9.8,9.8]) for(const y of [-0.3,0]) for(const z of [-4.85,6.75]) pts.push(new THREE.Vector3(x,y,z));
+  const g=LAYOUT==='ladder'?labL:labC;
+  if(g){g.updateMatrixWorld(true); g.traverse(o=>{
+    if(!o.isSprite||(v==='front'&&o.userData.band)) return; if(v==='top'&&(o.parent===rulL||o.parent===rulC)) return;
+    const c=o.getWorldPosition(new THREE.Vector3()), hx=o.scale.x/2, hy=o.scale.y/2;
+    pts.push(c.clone().add(new THREE.Vector3(-hx,-hy,0)),c.clone().add(new THREE.Vector3(hx,hy,0)));});}
+  return pts;
+}
+function solveCam(v){
+  const c=((PROP==='r'||PROP==='bp')&&CAMR[LAYOUT][v])||CAMS[LAYOUT][v], dir=V3(c.d).normalize(), t=V3(c.t), pts=fitPoints(v), q=new THREE.Vector3();
+  if(!FIT) FIT=new THREE.PerspectiveCamera(camera.fov,1,0.5,400);
+  FIT.aspect=stage.clientWidth/Math.max(1,stage.clientHeight); FIT.updateProjectionMatrix();
+  const MX=0.93, MY=0.9, R=new THREE.Vector3(), U=new THREE.Vector3();
+  let D=c.k;
+  const measure=()=>{FIT.position.copy(t).addScaledVector(dir,D); FIT.lookAt(t); FIT.updateMatrixWorld(); FIT.matrixWorldInverse.copy(FIT.matrixWorld).invert();
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,behind=false;
+    for(const p of pts){q.copy(p).applyMatrix4(FIT.matrixWorldInverse); if(q.z>-1){behind=true; break;} q.applyMatrix4(FIT.projectionMatrix);
+      if(q.x<x0)x0=q.x; if(q.x>x1)x1=q.x; if(q.y<y0)y0=q.y; if(q.y>y1)y1=q.y;}
+    return {behind,x0,x1,y0,y1};};
+  for(let i=0;i<14;i++){
+    const b=measure(); if(b.behind){D*=1.4; continue;}
+    const s=Math.max((b.x1-b.x0)/(2*MX),(b.y1-b.y0)/(2*MY)), hh=Math.tan(FIT.fov*Math.PI/360)*D, hw=hh*FIT.aspect;
+    R.setFromMatrixColumn(FIT.matrixWorld,0); U.setFromMatrixColumn(FIT.matrixWorld,1);
+    t.addScaledVector(R,(b.x0+b.x1)/2*hw).addScaledVector(U,(b.y0+b.y1)/2*hh);
+    D*=Math.pow(s,0.85);
+  }
+  for(let i=0;i<20;i++){const b=measure(); if(!b.behind&&b.x0>=-MX-0.02&&b.x1<=MX+0.02&&b.y0>=-MY-0.02&&b.y1<=MY+0.02) break; D*=1.04;}
+  return {t,p:t.clone().addScaledVector(dir,D)};
+}
+function fitCamera(v,animate){
+  if(!stage.clientWidth||!stage.clientHeight) return;
+  const {t,p}=solveCam(v); userCam=false;
+  if(!animate||!controls||reduce){fly=null; camera.position.copy(p); camera.lookAt(t); if(controls) controls.target.copy(t); dirty=true; return;}
+  fly={t0:performance.now(),p0:camera.position.clone(),p1:p,c0:controls.target.clone(),c1:t};
+}
+function resize(){
+  if(!ok3d) return; const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h) return;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); dirty=true;
+  /* re-frame on size changes unless the reader has turned or zoomed the model */
+  if(!userCam&&!fly) fitCamera(curView,false);
+}
+const ease=t=>1-Math.pow(1-t,3), ease2=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function loop(now){
+  requestAnimationFrame(loop);
+  if(!grow.done){
+    let all=true;
+    meshes.forEach(m=>{const d=Math.min(1,Math.max(0,(now-grow.t0-m.userData.e.E*4)/650)); if(d<1) all=false; m.scale.y=Math.max(0.001,m.userData.h*ease(d));});
+    if(SEL) outline.scale.y=SEL.mesh.scale.y;
+    if(all) grow.done=true; dirty=true;
+  }
+  if(lay){
+    let all=true;
+    meshes.forEach(m=>{const u=m.userData, d=Math.min(1,Math.max(0,(now-lay.t0-(lay.to==='ladder'?ordIdx(u.e):u.e.z)*3)/950)); if(d<1) all=false; const k=ease2(d);
+      m.position.x=u.from[0]+(u.to[0]-u.from[0])*k; m.position.z=u.from[1]+(u.to[1]-u.from[1])*k;
+      if(lay.hgt) m.scale.y=Math.max(0.001,u.h0+(u.h-u.h0)*k); if(u.y0!=null) m.position.y=u.y0+(u.y1-u.y0)*k;});
+    if(SEL){outline.position.copy(SEL.mesh.position); if(lay.hgt) outline.scale.y=SEL.mesh.scale.y;}
+    if(all){lay=null; showDecor();} dirty=true;
+  }
+  if(fly){const t=Math.min(1,(now-fly.t0)/900),k=ease2(t); camera.position.lerpVectors(fly.p0,fly.p1,k); controls.target.lerpVectors(fly.c0,fly.c1,k); if(t>=1) fly=null; dirty=true;}
+  const moved=controls?controls.update():false;
+  if((dirty||moved)&&MODE==='d3'){renderer.render(scene,camera); dirty=false;}
+}
+function setLayout(L,animate=true){
+  LAYOUT=L; press(layEl,layEl.querySelector(`[data-l="${L}"]`));
+  if(!ok3d) return;
+  meshes.forEach(m=>{const u=m.userData; u.y0=u.y1=m.position.y; u.from=[m.position.x,m.position.z]; u.to=L==='ladder'?lp(u):u.pc;});
+  if(!animate||reduce){meshes.forEach(m=>{m.position.x=m.userData.to[0]; m.position.z=m.userData.to[1];}); lay=null; if(SEL) outline.position.copy(SEL.mesh.position);}
+  else lay={t0:performance.now(),to:L};
+  showDecor(); updateThr(); fitCamera(curView,animate);
+}
+
+/* picking */
+let ray=null, ndc=null, down=null, hov=null;
+function pick(ev){
+  const r=stage.getBoundingClientRect(); ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(ndc,camera);
+  const h=ray.intersectObjects(meshes,false);
+  return h.length?h[0].object.userData.e:null;
+}
+function setHover(e){
+  if(e===hov) return;
+  if(hov) hov.mesh.material[0].emissive.setHex(0);
+  if(e) e.mesh.material[0].emissive.setHex(DARK?0x333333:0x1c1c1c);
+  hov=e; dirty=true;
+}
+function wirePicking(){
+  ray=new THREE.Raycaster(); ndc=new THREE.Vector2();
+  stage.addEventListener('pointerdown',ev=>{down=[ev.clientX,ev.clientY];});
+  stage.addEventListener('pointerup',ev=>{if(down&&Math.hypot(ev.clientX-down[0],ev.clientY-down[1])<6){const e=pick(ev); if(e) select(e);} down=null;});
+  stage.addEventListener('pointermove',ev=>{
+    if(ev.pointerType!=='mouse'||ev.buttons){tip.hidden=true; return;}
+    const e=pick(ev); setHover(e); stage.style.cursor=e?'pointer':'grab';
+    if(!e){tip.hidden=true; return;}
+    const r=stage.getBoundingClientRect(); tip.hidden=false;
+    tip.textContent=tipT(e);
+    tip.style.left=Math.min(r.width-110,Math.max(110,ev.clientX-r.left))+'px'; tip.style.top=(ev.clientY-r.top)+'px';
+  });
+  stage.addEventListener('pointerleave',()=>{tip.hidden=true; setHover(null);});
+}
+stage.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault(); step(ev.key==='ArrowRight'?1:-1);} else if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){ev.preventDefault(); stepRow(ev.key==='ArrowUp'?-1:1);}});
+/* up = the row behind (further from the viewer), down = the row in front; the nearest element across */
+function stepRow(d){
+  if(!SEL||!ok3d) return; const P=m=>LAYOUT==='ladder'?lp(m.userData):m.userData.pc, [x,z]=P(SEL.mesh); let tz=null;
+  meshes.forEach(m=>{const q=P(m)[1]; if((d<0?q<z-0.01:q>z+0.01)&&(tz==null||Math.abs(q-z)<Math.abs(tz-z))) tz=q;});
+  if(tz==null) return; let best=null, bd=1e9;
+  meshes.forEach(m=>{const q=P(m); if(Math.abs(q[1]-tz)<0.01&&Math.abs(q[0]-x)<bd){bd=Math.abs(q[0]-x); best=m;}});
+  if(best) select(best.userData.e);
+}
+/* arrow keys follow the order on screen: the order of the chosen property, in 3D and in the flat table */
+const tipT=e=>(PROP==='cls'?`${e.name} (${e.sym}), ${CLSN[e.cls].toLocaleLowerCase('tr')}${e.clsBd?' (sınır durumu)':''}`:PROP==='ph'?`${e.name} (${e.sym}), ${phS(e).toLocaleLowerCase('tr')}`:PROP==='ea'?`${e.name} (${e.sym}), elektron ilgisi ${eaWord(e)}`:PROP==='en'?`${e.name} (${e.sym}), χ ${enWord(e)}`:PROP==='r'?`${e.name} (${e.sym}), r ${rS(e)} pm`:PROP==='mp'?`${e.name} (${e.sym}), erime ${tWord(e,'mp')}`:PROP==='bp'?`${e.name} (${e.sym}), kaynama ${tWord(e,'bp')}`:`${e.name} (${e.sym}), E ${e.E}, ${evS(e)} eV`)+(CMODE==='cls'&&PROP!=='cls'&&PROP!=='ph'?', '+clsWord(e):'');
+const alt=()=>PROP, enOn=()=>alt()==='en', ORD=()=>({ie:SORTED,en:SORTED_EN,ea:LEA.sorted,r:SORTED_R,mp:LMP.sorted,bp:LBP.sorted,ph:SORTED_PH,cls:SORTED_CLS})[alt()];
+function step(d){const o=ORD(); select(o[Math.min(117,Math.max(0,o.indexOf(SEL)+d))]);}
+
+/* ================= SELECTION + DATA COLUMN ================= */
+const app=document.getElementById('app'), pbody=document.getElementById('pbody'), pv=document.getElementById('pv'), nx=document.getElementById('nx'), live=document.getElementById('live'), mini=document.getElementById('mini');
+const narrow=()=>matchMedia('(max-width:900px)').matches;
+let booted=false;
+function select(e){
+  SEL=e; renderPanel(); markFlat(); markRow();
+  if(ok3d){outline.position.copy(e.mesh.position); outline.scale.y=grow&&!grow.done?e.mesh.scale.y:e.mesh.userData.h; dirty=true;}
+  if(MODE==='flat'){const c=flat.querySelector(`.cell[data-z="${e.z}"]`); if(c){if(!narrow()) c.scrollIntoView({block:'nearest',inline:'nearest'}); else revealFlat(c);}}
+  if(booted) live.textContent=alt()==='cls'?`${e.name} (${e.sym}), ${CLSN[e.cls].toLocaleLowerCase('tr')}`:alt()==='ph'?`${e.name} (${e.sym}), oda sıcaklığında ${phS(e).toLocaleLowerCase('tr')}`:alt()==='ea'?`${e.name} (${e.sym}), elektron ilgisi ${eaWord(e)}`:enOn()?`${e.name} (${e.sym}), elektronegatiflik ${enWord(e)}`:alt()==='r'?`${e.name} (${e.sym}), kovalent yarıçap ${rS(e)} pikometre`:alt()==='mp'||alt()==='bp'?`${e.name} (${e.sym}), erime ${tWord(e,'mp')}, kaynama ${tWord(e,'bp')}`:`${e.name} (${e.sym}), ${evS(e)} eV, enerji sıra numarası ${e.E}`;
+}
+function dlt(o,e){const d=o.ie-e.ie, a=Math.abs(d);
+  if(o.pred||e.pred) return '≈ '+(a<0.05?'0,0':(d>0?'+':'−')+fmt(a,1));
+  if(a<0.0005) return 'eşit'; return (d>0?'+':'−')+fmt(a,a<0.005?3:2);}
+function nb(o,e){return o?`${o.sym}, ${evS(o)} eV <span class="d">(${dlt(o,e)})</span>`:'—';}
+const EXPS=SORTED.filter(e=>!e.pred), UNC={100:' ± 0,1',101:' ± 0,1',103:' (+0,08 / −0,07)'};
+const ieFull=e=>String(e.ie).replace('.',',')+(UNC[e.z]||'');
+/* rings keep the same radius for every element, so the diagram also shows the atom growing shell by shell */
+const NUCV={s:'cs',p:'cp',df:'cdf',cm:'clm',cml:'clml',cnm:'clnm',cng:'clng',phs:'phs',phl:'phl',phg:'phg'};
+function bohrSVG(e){
+  const n=e.sh.length, R0=11.5, G=5.8; let g='';
+  e.sh.forEach((c,k)=>{const r=R0+k*G, cls=k===n-1?'eout':'ein', a0=-Math.PI/2+k*0.41;
+    g+=`<circle class="ring" r="${r}"/>`;
+    for(let i=0;i<c;i++){const a=a0+i*2*Math.PI/c; g+=`<circle class="${cls}" cx="${(r*Math.cos(a)).toFixed(2)}" cy="${(r*Math.sin(a)).toFixed(2)}" r="1.85"/>`;}});
+  const lab=`Katman modeli: ${e.z} elektron; ${e.sh.map((c,k)=>SHN[k]+' katmanında '+c).join(', ')}${e.pred?' (kuramsal dizilim)':''}`;
+  return `<svg class="bohr${e.pred?' pr':''}" viewBox="-50 -50 100 100" role="img" aria-label="${lab}"><title>${lab}</title>${g}<circle class="nuc" r="7.2" style="fill:var(--${NUCV[ck(e)]})"/></svg>`;
+}
+const shS=e=>e.sh.join(' · ')+(e.pred?' (kuramsal)':'');
+/* boxes: up spins go into every orbital first (Hund), then the second, opposite spins pair up from the left (Pauli) */
+function orbHTML(e){
+  let unp=0;
+  const gs=e.orb.map(([sh,c])=>{const m=CAP[sh[1]]/2; let b=''; unp+=c<=m?c:2*m-c;
+    for(let i=0;i<m;i++) b+=`<span class="ob">${i<Math.min(c,m)?'<i>↑</i>':''}${i<c-m?'<i>↓</i>':''}</span>`;
+    const pr=Math.max(0,c-m), sg=Math.min(c,m)-pr;
+    return `<span class="og" role="img" aria-label="${sh} alt kabuğu: ${c} elektron, ${m} orbital; ${pr} orbitalde çift, ${sg} orbitalde tek elektron"><span class="ol" aria-hidden="true">${sh}${sup(c)}</span><span class="obs" aria-hidden="true">${b}</span></span>`;}).join('');
+  return `<div class="orb${e.pred?' pr':''}">${gs}<span class="unp">eşleşmemiş: ${unp}</span></div>`;
+}
+function renderPanel(){
+  const e=SEL, o=ORD(), oi=o.indexOf(e), lo=o[oi-1], hi=o[oi+1], mv=MOVES.find(m=>m.z.includes(e.z)), a=alt(), en=a==='en', ea=a==='ea', rr=a==='r', tt=a==='mp'||a==='bp', ph=a==='ph', cl=a==='cls';
+  const clNote=(CLSNOTE[e.z]?CLSNOTE[e.z]+' ':e.pred?'Sınıfı kuramsal tahmindir. ':'')+`Bu bölümde ${EL.filter(o=>o.cls===e.cls).length} element var; ${e.cat.toLocaleLowerCase('tr')}.`;
+  const enNote=e.en==null?([61,63,70].includes(e.z)?'Güvenilir Pauling değeri yok; 1,1 ile 1,2 arasında olduğu düşünülür [11].':'Bu element için Pauling değeri yok [11].')
+    :e.z===87?'Ölçülmemiştir; sezyumdan (0,79) biraz yüksek olması beklenir [11].'
+    :(e.enEst?'Ölçüm değil kestirim [11]. ':'Pauling ölçeği [11]. ')+`Değeri bilinen ${EN_N} element arasında düşükten yükseğe ${e.enRank}. sırada`+(e.enTie?`, ${e.enTie} elementle eşit.`:'.');
+  const rNote=(e.pred?'Kuramsal hesap [12]. ':[2,10,18].includes(e.z)?'Kararlı kovalent bağ kurmadığından bu değer ölçülmüş bağ uzunluğuna değil, kuramsal hesaplara dayanır [12]. ':'Tek bağ kovalent yarıçapı [12]. ')+`118 element arasında küçükten büyüğe ${e.rRank}. sırada`+(e.rTie?`, ${e.rTie} elementle eşit.`:'.');
+  const eaNote=e.ea==null?'Bu element için ölçüm ya da güvenilir hesap yok [14].'
+    :(e.ea<0?(e.z===7?'Kararlı N⁻ iyonu yoktur: eklenen elektron yarı dolu 2p alt kabuğunu bozar. Değer kestirimdir [14]. '
+      :'Kararlı eksi yüklü iyon oluşturmaz: eklenen elektron bağlı kalmaz, bu yüzden değer ölçülemez ve kestirimdir [14]. ')
+      :e.eaEst?'Ölçüm değil kestirim ya da kuramsal hesap [14]. ':'Lazerle ölçülmüş değer [14]. ')
+    +`${eaF(Math.round(e.ea*EVK),0)} kJ/mol. `+(e.eaEst?`Kestirim olduğundan sırası yaklaşıktır (değeri bulunan ${LEA.N} element arasında düşükten yükseğe yaklaşık ${LEA.rank(e)}.).`
+      :`Değeri bulunan ${LEA.N} element arasında düşükten yükseğe ${LEA.rank(e)}. sırada`+(LEA.tie(e)?`, ${LEA.tie(e)} elementle eşit.`:'.'));
+  const L=tt?(a==='mp'?LMP:LBP):null, tv=tt?e[a]:null;
+  const tNote=!tt?'':(TNOTE[a][e.z]?TNOTE[a][e.z]+' ':'')+(tv==null?`Bu element için ${a==='mp'?'erime':'kaynama'} noktası bilinmiyor [13].`
+    :(e[a+'Est']?'Kestirim [13]. ':'1 atm basınçta [13]. ')+`Değeri bilinen ${L.N} element arasında düşükten yükseğe ${L.rank(e)}. sırada`+(L.tie(e)?`, ${L.tie(e)} elementle eşit.`:'.'));
+  const C=UNIT==='C', tNum=k=>e[k]==null?'—':C?(e[k+'Est']?'≈ ':'')+cP(e,k):tS(e,k), uS=C?'°C':'K';
+  const tCell=k=>e[k]==null?'—':`${tNum(k)}<small>${uS}</small>`;
+  const kvT=`<dt>Erime, kaynama</dt><dd>${tNum('mp')} / ${tNum('bp')} ${uS}</dd>`;
+  const kvE=`<dt>Enerji sırası</dt><dd>E ${e.E}</dd>`, kvEN=`<dt>Elektronegatiflik</dt><dd>${e.en==null?'Değer yok':enS(e)+' (Pauling)'}</dd>`, kvR=`<dt>Kovalent yarıçap</dt><dd>${rS(e)} pm</dd>`, kvEA=`<dt>Elektron ilgisi</dt><dd>${e.ea==null?'Değer yok':eaS(e)+' eV'}</dd>`;
+  const phNote=(PHNOTE[e.z]?PHNOTE[e.z]+' ':'')+(e.phEst?'Hâl, kestirim değerlerden çıkarılmıştır. ':'')+`25 °C ve 1 atm basınçta; erime ve kaynama noktalarından [13] hesaplanmıştır. ${(r=>r.est?`Bu hâlde ölçülmüş değerlere göre ${r.n-r.est}, tahminlerle birlikte ${r.n} element vardır.`:`Bu hâlde ${r.n} element vardır.`)(PHROWS.find(r=>r.k===e.ph))}`;
+  pbody.innerHTML=`
+    <div class="id"><div class="idt"><span class="s">${e.sym}</span><div><strong>${e.name}</strong>Atom numarası ${e.z}</div></div>${bohrSVG(e)}</div>
+    ${ea?`<p class="rdo"><span><i>Elektron ilgisi</i>${eaS(e)}${e.ea!=null?'<small>eV</small>':''}</span><span><i>I₁</i>${evS(e)}<small>eV</small></span></p>
+    <p class="fsub">${cite(eaNote)}</p>`:en?`<p class="rdo"><span><i>Elektronegatiflik</i>${enS(e)}${e.en!=null?'<small>Pauling</small>':''}</span><span><i>I₁</i>${evS(e)}<small>eV</small></span></p>
+    <p class="fsub">${cite(enNote)}</p>`:rr?`<p class="rdo"><span><i>Kovalent yarıçap</i>${rS(e)}<small>pm</small></span><span><i>I₁</i>${evS(e)}<small>eV</small></span></p>
+    <p class="fsub">${cite(rNote)}</p>`:cl?`<p class="rdo"><span><i>Sınıf</i>${CLSN[e.cls]}${e.clsBd?'<small>sınır durumu</small>':''}</span></p>
+    <p class="fsub">${cite(clNote)}</p>`:ph?`<p class="rdo"><span><i>Oda sıcaklığında</i>${phS(e)}</span></p>
+    <p class="fsub">${cite(phNote)}</p>`:tt?`<p class="rdo"><span><i>Erime noktası</i>${tCell('mp')}</span><span><i>Kaynama noktası</i>${tCell('bp')}</span></p>
+    <p class="fsub">${tv!=null?`${a==='mp'?'Erime':'Kaynama'}: `+(C?`${tS(e,a)} K. `:`${cS(e,a)} °C. `):''}${cite(tNote)}</p>`:`<p class="rdo"><span><i>I₁</i>${evS(e)}<small>eV</small></span><span><i>Enerji sırası</i>E ${e.E}</span></p>
+    <p class="fsub">${e.pred?'Teorik tahmin [6]. E sırası bu tahmine bağlıdır.':`Kaynak değeri ${ieFull(e)} eV; deneysel değerler arasında ${EXPS.indexOf(e)+1}. sırada.`}</p>`}
+    <dl class="kv">
+      ${ea?kvE+kvEN+kvR+kvT:en?kvE+kvEA+kvR+kvT:rr?kvE+kvEN+kvEA+kvT:tt?kvE+kvEN+kvEA+kvR:ph||cl?kvE+kvT+kvEN+kvEA+kvR:kvEN+kvEA+kvR+kvT}
+      <dt>Enerji aralığı</dt><dd>${bandS(e.band)}</dd>
+      ${T!=null&&a==='ie'?`<dt>Eşiğe göre</dt><dd>${below(e)?'Altında':Math.abs(e.ie-T)<0.001?'Eşik değerinde (boyasız)':'Üstünde'} (${fmt(T)} eV)</dd>`:''}
+      <dt>Klasik konum</dt><dd>${posS(e)}</dd>
+      <dt>Blok, sınıf</dt><dd>${blkS(e)}, ${e.cat.toLocaleLowerCase('tr')}</dd>
+      ${cl?'':`<dt>Metal sınıfı</dt><dd>${CLSN[e.cls]}${e.clsBd?' (sınır durumu)':''}</dd>`}
+      <dt>Oda sıcaklığında</dt><dd>${phS(e)}</dd>
+      <dt>Elektron dizilimi</dt><dd>${e.cfg}</dd>
+      <dt>Katmanlarda</dt><dd>${shS(e)}</dd>
+      <dt class="kvf">Değerlik orbitalleri (Hund kuralı)${e.pred?', kuramsal':''}</dt><dd class="kvf">${orbHTML(e)}</dd>
+      <dt>Molar enerji</dt><dd>${kjS(e)} kJ/mol</dd>
+      <dt>I₁ veri türü</dt><dd>${e.pred?'Teorik tahmin':'Deneysel'}</dd>
+    </dl>
+    ${noteFor(e)?`<p class="note">${a!=='ie'?'<b>I₁ hakkında:</b> ':''}${cite(noteFor(e))}</p>`:''}
+    ${mv?`<p class="note"><b>Klasik tabloya göre:</b> ${(mv.shortZ&&mv.shortZ[e.z])||mv.short} <button type="button" class="lnk" data-sec="moves">Ayrıntılar</button></p>`:''}`;
+  /* the step buttons are permanent, so keyboard focus stays on them while stepping */
+  pv.disabled=oi===0; nx.disabled=oi===117;
+  const CL='<svg aria-hidden="true" viewBox="0 0 14 14"><path d="M9 2.5L4.5 7 9 11.5"/></svg>', CR='<svg aria-hidden="true" viewBox="0 0 14 14"><path d="M5 2.5L9.5 7 5 11.5"/></svg>';
+  pv.innerHTML=CL+(lo?lo.sym:'Önceki'); nx.innerHTML=(hi?hi.sym:'Sonraki')+CR;
+  mini.innerHTML=`<b>${e.sym}</b>&nbsp;${e.name}, `+(cl?CLSN[e.cls].toLocaleLowerCase('tr'):ph?phS(e).toLocaleLowerCase('tr'):ea?`elektron ilgisi ${eaWord(e)}`:en?`χ ${enWord(e)}`:rr?`r ${rS(e)} pm`:tt?`${a==='mp'?'erime':'kaynama'} ${tWord(e,a)}`:`${evS(e)} eV, E ${e.E}`)+`<span>Verileri göster</span>`;
+}
+pv.addEventListener('click',()=>step(-1));
+nx.addEventListener('click',()=>step(1));
+mini.addEventListener('click',()=>document.getElementById('side').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
+
+/* ================= CLASS TABLE ================= */
+const clsv=document.getElementById('clsview'), clsg=document.getElementById('clsg');
+(function buildCls(){
+  const P=[{k:'m',cols:rng(1,17),lab:true},{k:'ml',cols:rng(13,17)},{k:'nm',cols:[1,14,15,16,17]},{k:'ng',cols:[18]}];
+  clsg.innerHTML=P.map(p=>{
+    const mem=EL.filter(e=>e.cls===p.k), main=mem.filter(e=>!e.frow);
+    /* tracks: a period-label track on the first section, a narrow spacer wherever the group numbers jump (H beside group 14) */
+    const tr=[], at={}; if(p.lab) tr.push('18px');
+    p.cols.forEach((c,i)=>{if(i&&c!==p.cols[i-1]+1) tr.push('8px'); tr.push('var(--cw)'); at[c]=tr.length;});
+    let h='';
+    p.cols.forEach(c=>{if(main.some(e=>e.group===c)) h+=`<span class="gn" style="grid-area:1/${at[c]}">${c}</span>`;});
+    if(p.lab) rng(1,7).forEach(r=>{if(main.some(e=>e.period===r)) h+=`<span class="pn" style="grid-area:${r+1}/1">${r}</span>`;});
+    const cell=(e,r,c)=>`<button type="button" tabindex="-1" class="cell c-${e.cls}${e.pred?' pr':''}${e.clsBd?' bd':''}" data-z="${e.z}" style="grid-area:${r}/${c}" title="${e.name}" aria-label="${e.name} (${e.sym}), ${CLSN[e.cls].toLocaleLowerCase('tr')}${e.clsBd?', sınır durumu':''}"><span class="zz">${e.z}</span><b>${e.sym}</b></button>`;
+    main.forEach(e=>{h+=cell(e,e.period+1,at[e.group]);});
+    if(p.k==='m'){
+      h+=`<span class="cph" style="grid-area:7/${at[3]}">La–Lu</span><span class="cph" style="grid-area:8/${at[3]}">Ac–Lr</span>`;
+      h+=`<span class="cfl" style="grid-area:10/1/11/${at[2]+1}">Lantanitler</span><span class="cfl" style="grid-area:11/1/12/${at[2]+1}">Aktinitler</span>`;
+      mem.filter(e=>e.frow).forEach(e=>{h+=cell(e,e.frow==='lan'?10:11,at[e.z-(e.frow==='lan'?57:89)+3]);});
+    }
+    /* metals: how the 92 split into the familiar families */
+    const sub=p.k!=='m'?'':['Alkali metal','Toprak alkali metal','Geçiş metali','Lantanit','Aktinit','Geçiş sonrası metal','Süper ağır element'].map(c=>{const n=mem.filter(e=>e.cat===c).length; return n?`${c.toLocaleLowerCase('tr').replace(' metali','').replace(' metal','').replace('element','').trim()} ${n}`:'';}).filter(Boolean).join(', ');
+    return `<section class="cpan" aria-label="${CLSP[p.k]}, ${mem.length} element"><div class="ct"><h3><i class="sw c-${p.k}"></i>${CLSP[p.k]} <span>${mem.length}</span></h3><p>${sub||'&nbsp;'}</p></div><div class="cg" style="grid-template-columns:${tr.join(' ')}">${h}</div></section>`;
+  }).join('');
+  document.getElementById('cnote').textContent='Çift çizgili kenarlı hücreler sınır durumudur: Po, At, Ts ve Og kaynaklara göre farklı sınıflarda gösterilir. Taralı hücrelerin (Z ≥ 104) sınıfı kuramsal tahmindir. Hücreye tıklayınca ayrıntılar sağ panelde açılır.';
+})();
+function markCls(){clsg.querySelectorAll('.cell').forEach(c=>{const on=SEL&&+c.dataset.z===SEL.z; c.classList.toggle('sel',on); c.setAttribute('aria-pressed',String(!!on)); c.tabIndex=on?0:-1;});}
+clsg.addEventListener('click',ev=>{const c=ev.target.closest('.cell'); if(c) select(EL[+c.dataset.z-1]);});
+clsv.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault(); step(ev.key==='ArrowRight'?1:-1); const c=clsg.querySelector('.cell.sel'); if(c){c.focus({preventScroll:true}); c.scrollIntoView({block:'nearest',inline:'nearest'});}}});
+
+/* ================= FLAT TABLE ================= */
+const flat=document.getElementById('flat'), flatview=document.getElementById('flatview'), ftip=document.getElementById('ftip');
+/* cell colour: the state view has its own colours; otherwise the colour selector (block or class) */
+const flatCls=e=>PROP==='ph'?'ph'+e.ph:CMODE==='cls'?'c-'+e.cls+(e.clsBd?' bd':''):e.bk;
+const cellHTML=e=>{const v=valT(e); return `<button type="button" tabindex="-1" class="cell ${flatCls(e)}${isND(e)?' nd':hat(e)?' pr':''}" data-z="${e.z}" aria-label="${tipT(e)}, Z ${e.z}"><span class="e">${PROP==='ie'?e.E:''}</span><span class="zz">${e.z}</span><b>${e.sym}</b><span class="v${v.length>(PROP==='ie'?6:5)?' sm':''}">${v}</span></button>`;};
+/* rows top to bottom. I1: rows of 1 eV, empty runs collapsed into one labelled gap. Other properties: the rows of the 3D ladder,
+   highest at the top; elements without a value at the bottom */
+let FR=[]; const FRI=new Map();
+function renderFlat(){
+  let h=''; FR=[]; FRI.clear();
+  const row=(lab,els,cls='')=>{FR.push(els); els.forEach((e,i)=>FRI.set(e.z,[FR.length-1,i])); h+=`<div class="fr${cls}"><span class="fb">${lab}</span><div class="fc">${els.map(cellHTML).join('')}</div></div>`;};
+  const gapRow=lab=>{h+=`<div class="fr gap"><span class="fb">${lab}</span><div class="fc"><span></span></div></div>`;};
+  if(PROP==='ie'){let b=BMAX;
+    while(b>=BMIN){
+      if(!ROWS[b].length){let lo=b; while(lo-1>=BMIN&&!ROWS[lo-1].length) lo--; gapRow(`${lo}–${b+1} eV`); b=lo-1; continue;}
+      row(bandS(b),ROWS[b]); b--;
+    }
+  } else if(PROP!=='cls'){const L=LAD[LK()], ks=[...L.seq].reverse(); let gap=false;
+    ks.forEach(k=>{const els=L.rows[k]; if(!els.length){if(!gap) gapRow(''); gap=true; return;} gap=false;
+      /* a row longer than the table's 28 columns (radius 120–140 pm: 33) continues on a second line above: values still rise left to right, then upward */
+      const parts=Math.ceil(els.length/28), per=Math.ceil(els.length/parts);
+      for(let i=parts-1;i>=0;i--) row(i===parts-1?(PROP==='ph'?(PHROWS[k+1]&&PHROWS[k+1].k===PHROWS[k].k?'':phLab(PHROWS[k])):(L.lab(k)||'')):'',els.slice(i*per,(i+1)*per),(k==='nd'?' ndr':'')+(i<parts-1?' cont':''));});
+  }
+  flat.innerHTML=h; flatview.classList.toggle('wide',PROP!=='ie');
+  /* cells are sized for the longest row of this property, so shorter tables get larger cells instead of a scroll bar */
+  if(PROP!=='cls') flatview.style.setProperty('--n',Math.max(16,...FR.map(r=>r.length)));
+}
+function markFlat(){
+  if(MODE==='cls') markCls();
+  flat.querySelectorAll('.cell').forEach(c=>{const e=EL[+c.dataset.z-1], on=e===SEL; c.classList.toggle('off',PROP==='ie'&&!below(e)); c.classList.toggle('sel',on); c.setAttribute('aria-pressed',String(on)); c.tabIndex=on?0:-1;});
+}
+flat.addEventListener('click',ev=>{const c=ev.target.closest('.cell'); if(c) select(EL[+c.dataset.z-1]);});
+/* one tab stop for the whole table; arrow keys move like in a grid (left/right = order of the property, up/down = neighbouring row) */
+flat.addEventListener('keydown',ev=>{
+  const c=ev.target.closest('.cell'); if(!c) return; const e=EL[+c.dataset.z-1], at=FRI.get(e.z); if(!at) return; const [ri,ci]=at, rw=FR[ri], o=ORD(); let t=null;
+  if(ev.key==='ArrowRight') t=o[o.indexOf(e)+1]; else if(ev.key==='ArrowLeft') t=o[o.indexOf(e)-1];
+  else if(ev.key==='Home') t=rw[0]; else if(ev.key==='End') t=rw[rw.length-1];
+  else if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){
+    const r=FR[ri+(ev.key==='ArrowUp'?-1:1)];
+    if(r){const x=ci-(rw.length-1)/2, off=(r.length-1)/2; t=r.reduce((a,q,i)=>Math.abs(i-off-x)<Math.abs(r.indexOf(a)-off-x)?q:a);}
+  }
+  if(!t) return; ev.preventDefault(); select(t);
+  const n=flat.querySelector(`.cell[data-z="${t.z}"]`); if(n) n.focus();
+});
+flat.addEventListener('pointerover',ev=>{
+  const c=ev.target.closest('.cell'); if(!c||ev.pointerType!=='mouse'){ftip.hidden=true; return;}
+  const e=EL[+c.dataset.z-1], r=c.getBoundingClientRect(), w=flatview.getBoundingClientRect(), sl=flatview.scrollLeft, st=flatview.scrollTop;
+  ftip.textContent=`${tipT(e)}, ${posShort(e)}`; ftip.hidden=false;
+  ftip.style.left=Math.min(sl+w.width-120,Math.max(sl+120,r.left-w.left+sl+r.width/2))+'px'; ftip.style.top=(r.top-w.top+st)+'px';
+});
+flat.addEventListener('pointerleave',()=>{ftip.hidden=true;});
+flatview.addEventListener('scroll',()=>{ftip.hidden=true;},{passive:true});
+let flatCentred=false;
+function centreFlat(){const o=flatview.scrollWidth-flatview.clientWidth;
+  if(o>0){const c=SEL&&flat.querySelector(`.cell[data-z="${SEL.z}"]`), fb=flat.querySelector('.fb');
+    if(c){const r=c.getBoundingClientRect(), w=flatview.getBoundingClientRect(), a=fb?fb.getBoundingClientRect().right-w.left:0;
+      flatview.scrollLeft=Math.max(0,Math.min(o,flatview.scrollLeft+r.left-w.left+r.width/2-(a+flatview.clientWidth)/2));}
+    else flatview.scrollLeft=o/2;}
+  flatCentred=true; fadeFlat();}
+/* only horizontal: on a phone the page itself must not jump */
+function revealFlat(c){const w=flatview.getBoundingClientRect(), r=c.getBoundingClientRect(), fb=flat.querySelector('.fb'), a=fb?fb.getBoundingClientRect().right:w.left;
+  if(r.left<a+4||r.right>w.left+flatview.clientWidth-4) centreFlat();}
+function edgeFade(el){const f=()=>{const o=el.scrollWidth-el.clientWidth; el.classList.toggle('xl',el.scrollLeft>2); el.classList.toggle('xr',o>2&&el.scrollLeft<o-2);};
+  el.addEventListener('scroll',f,{passive:true}); new ResizeObserver(f).observe(el); return f;}
+const fadeFlat=edgeFade(flatview); edgeFade(document.querySelector('#pan-data .scroll'));
+
+/* ================= MOVES ================= */
+const MOVES=[
+  {z:[1],t:'Hidrojen: 1. gruptan oksijenin yanına',
+   p:'Hidrojenin I₁ değeri (13,60 eV) alkali metallerinkinin iki katından fazladır; enerji bakımından oksijen (13,62 eV) ve kriptonla (13,9996 eV) aynı satırdadır. Hidrojen ile oksijen arasındaki yalnızca 0,02 eV\'lik fark, yıldızlararası ortamda H⁺ + O ⇄ H + O⁺ yük alışverişinin çok hızlı gerçekleşmesinin nedenidir [9].',
+   short:'1. grubun başından 13–14 eV satırına, oksijenin hemen soluna taşınmıştır.'},
+  {z:[2],t:'Helyum: tablonun tepesinde tek başına',
+   p:'Helyum, en yüksek I₁ değerine sahip elementtir ve en üst satırda tek başına yer alır; kendisinden önceki neonun 3,02 eV üzerindedir. Klasik tablodaki “s-bloğu mu, 18. grup mu?” sorusu bu düzende sıralamayı etkilemez; konumu yalnızca I₁ değeriyle belirlenir.',
+   short:'18. gruptan tablonun en üst konumuna (E = 118) taşınmıştır.'},
+  {z:[103],t:'Lavrensiyum: aktinitlerden alkali metallerin yanına',
+   p:'Lavrensiyumun I₁ değeri (4,96 eV) sodyum ve lityumunkinden düşüktür; bu nedenle potasyum, rubidyum ve fransiyumla aynı satırda yer alır. Bunun nedeni, göreli etkiler sonucunda 6d yerine 7p orbitaline yerleşen tek dış elektronun kolayca ayrılmasıdır [3].',
+   short:'Aktinit serisinin sonundan 4–5 eV satırına, alkali metallerin yanına taşınmıştır.'},
+  {z:[80],t:'Cıva: geçiş metallerinden ametallerin arasına',
+   p:'Cıvanın I₁ değeri (10,44 eV) kükürt (10,36 eV) ile iyot (10,45 eV) arasındadır ve ölçülmüş değeri bulunan bütün geçiş metallerinin üzerindedir. Bu durum, göreli etkilerle büzülmüş 6s² elektron çiftinin güçlü biçimde tutulmasıyla açıklanır.',
+   short:'12. gruptan 10–11 eV satırına, kükürt ile iyodun arasına taşınmıştır.'},
+  {z:[86,54,36],t:'Soy gazlar: tek sütun yerine farklı satırlar',
+   p:'Soy gazlar klasik tabloda tek bir sütunda toplanır. Enerji sırasında radon (10,75 eV) karbonun (11,26 eV), ksenon (12,13 eV) ise klorun (12,97 eV) altında kalır. En üst dört konumu argon, flor, neon ve helyum paylaşır.',
+   short:'18. gruptan 10–11 eV satırına taşınmıştır; karbonun altında yer alır.',
+   shortZ:{54:'18. gruptan 12–13 eV satırına taşınmıştır; klorla aynı satırdadır.',36:'18. gruptan 13–14 eV satırına taşınmıştır; hidrojen ve oksijenle aynı satırdadır.'}},
+  {z:[13,31,49,81],t:'13. grup metalleri: lantanitlerle aynı düzeyde',
+   p:'Alüminyum, galyum, indiyum ve talyumun tek p elektronu kolayca ayrılır. Bu nedenle bu elementler 5–7 eV satırlarında lantanit ve aktinitlerle birlikte yer alır ve p-bloğunun diğer üyelerinden belirgin biçimde aşağıda bulunur.',
+   short:'13. gruptan 5–7 eV satırlarına, lantanit ve aktinitlerin arasına taşınmıştır.'}
+];
+const movesEl=document.getElementById('moves');
+movesEl.innerHTML=MOVES.map((m,i)=>{
+  const es=m.z.map(z=>EL[z-1]);
+  const cl=es.length===1?posS(es[0]):es.map(e=>`${e.sym}: ${posShort(e)}`).join('; ');
+  const nw=es.length===1?`${bandS(es[0].band)} satırı, E = ${es[0].E}`:es.map(e=>`${e.sym}: E = ${e.E}`).join('; ');
+  return `<article><div><h3>${m.t}</h3><dl class="mv"><dt>Klasik</dt><dd>${cl}</dd><dt>Bu tablo</dt><dd>${nw}</dd></dl></div><div class="ab"><p>${cite(m.p)}</p><button type="button" class="go" data-i="${i}">Geçişi göster</button></div></article>`;
+}).join('');
+movesEl.addEventListener('click',ev=>{const b=ev.target.closest('.go'); if(b){closeSheet(false); demoMove(EL[MOVES[+b.dataset.i].z[0]-1]);}});
+let demoT=null;
+function demoMove(e){
+  clearTimeout(demoT); setMode('d3'); select(e); showTable();
+  if(!ok3d||reduce){setLayout('ladder',false); return;}
+  setView('persp',false); setLayout('classic',false);
+  demoT=setTimeout(()=>setLayout('ladder',true),700);
+}
+/* on a phone the table sits above the fold of the data column: bring it back into view after actions from the sheet */
+function showTable(){ if(narrow()) document.getElementById('view').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); }
+
+/* ================= THRESHOLD UI ================= */
+const thrEl=document.getElementById('thr'), trng=document.getElementById('trng'), tout=document.getElementById('tout'), tinfo=document.getElementById('tinfo');
+thrEl.innerHTML=`<button type="button" data-i="-1" aria-pressed="true">Yok</button>`+THR.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false" title="${x.k}">${x.lab}</button>`).join('');
+document.getElementById('thrs').innerHTML=THR.map((x,i)=>`<article><div><h3>${x.k}, ${x.lab}</h3></div><div class="ab"><p>${cite(x.d)}</p><p class="cnt"><b>I₁ &lt; ${fmt(x.t)} eV: ${countBelow(x.t)} element</b> (${EL.filter(e=>e.ie<x.t&&!e.pred).length} deneysel değer).</p><button type="button" class="go" data-i="${i}">Eşiği uygula</button></div></article>`).join('');
+/* the threshold is an I1 value: it shows, and mutes elements, only where the columns or cells are I1 */
+function thrUI(){const on=alt()==='ie', lb=T!=null&&on;
+  document.getElementById('gthr').hidden=!on; document.getElementById('lgoff').hidden=!lb; tinfo.hidden=!lb; hint.hidden=lb;}
+function setThreshold(t,preset){
+  T=t; const lb=t!=null;
+  thrEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===(preset==null?(lb?-2:-1):preset))));
+  if(lb) trng.value=t; tout.textContent=lb?fmt(t)+' eV':'';
+  thrUI(); let pt='';
+  if(lb){const n=countBelow(t), x=preset!=null&&preset>=0?THR[preset]:null;
+    pt=(x?`${x.k}, ${x.lab}`:`Özel eşik: ${fmt(t)} eV`)+`. I₁ < ${fmt(t)} eV: ${n} element boyalı; eşikte veya üstünde: ${118-n}.`;
+    tinfo.innerHTML=`<b>${x?`${x.k}, ${x.lab}`:`Özel eşik: ${fmt(t)} eV`}.</b> I₁ &lt; ${fmt(t)} eV: ${n} element; eşikte veya üstünde: ${118-n}.`+(x?' <button type="button" class="lnk" data-sec="thr">Açıklama</button>':'');}
+  pfoot.textContent=(pt?pt+' ':'')+'Veriler: NIST Atomic Spectra Database ve hakemli yayınlar; Z ≥ 104 teorik tahmin. Elektronegatiflik: Pauling ölçeği, WebElements. Yarıçap: Pyykkö ve Atsumi (2009). Erime ve kaynama noktaları: CRC Handbook ve Zhang ve ark. (2011). Elektron ilgisi: Andersen (2004) ve sonraki ölçümler. '+new Date().toLocaleDateString('tr-TR')+(/^https?:/.test(location.href)?', '+location.href.split('#')[0]:'');
+  paint(); markFlat(); if(SEL) renderPanel();
+}
+thrEl.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(!b) return; const i=+b.dataset.i; setThreshold(i<0?null:THR[i].t,i);});
+trng.addEventListener('input',()=>{const v=+trng.value, i=THR.findIndex(x=>Math.abs(x.t-v)<0.026); setThreshold(i>=0?THR[i].t:v,i>=0?i:null);});
+document.getElementById('thrs').addEventListener('click',ev=>{const b=ev.target.closest('.go'); if(!b) return; const i=+b.dataset.i; closeSheet(false); if(PROP!=='ie') setProp('ie',true); setThreshold(THR[i].t,i); showTable();});
+
+/* ================= TABLE 1 ================= */
+const tbody=document.querySelector('#tbl tbody');
+tbody.innerHTML=SORTED.map((e,i)=>`<tr data-z="${e.z}" tabindex="${i?-1:0}"><td class="n">${e.E}</td><td class="n">${e.z}</td><td>${e.sym}</td><td>${e.name}</td><td class="n">${evS(e)}</td><td class="n">${kjS(e)}</td><td class="n">${enS(e)}</td><td class="n">${eaS(e)}</td><td class="n">${rS(e)}</td><td class="n">${tS(e,'mp')}</td><td class="n">${tS(e,'bp')}</td><td>${phS(e)}</td><td>${bandS(e.band)}</td><td>${e.block}</td><td>${CLSN[e.cls]}${e.clsBd?' (sınır)':''}</td><td>${posShort(e)}</td><td>${e.pred?'Teorik':'Deneysel'}</td></tr>`).join('');
+/* on a wide screen the data column stays visible beside the sheet, so the sheet stays open and rows can be compared */
+function pickRow(tr){select(EL[+tr.dataset.z-1]); if(narrow()){closeSheet(false); showTable();}}
+tbody.addEventListener('click',ev=>{const tr=ev.target.closest('tr'); if(tr) pickRow(tr);});
+/* sortable columns: numbers by value, names in Turkish order; elements without a value always go last */
+{const BO='spdf', CO=['m','ml','nm','ng'], th=[...document.querySelectorAll('#tbl thead th')];
+ const K=[e=>e.E,e=>e.z,e=>e.sym,e=>e.name,e=>e.ie,e=>e.ie,e=>e.en,e=>e.ea,e=>e.r,e=>e.mp,e=>e.bp,e=>PHORD.indexOf(e.ph),e=>e.ie,e=>BO.indexOf(e.block),e=>CO.indexOf(e.cls),e=>(e.frow?3.5:e.group)*10+e.period,e=>e.pred?1:0];
+ let sc=0, sd=1;
+ th.forEach((h,i)=>{h.innerHTML=`<button type="button" class="sb">${h.innerHTML}</button>`; h.firstChild.addEventListener('click',()=>{sd=sc===i?-sd:1; sc=i; sortTbl();});});
+ function sortTbl(){
+   const f=K[sc], rows=[...tbody.children], cmp=(a,b)=>typeof a==='string'?a.localeCompare(b,'tr'):a-b;
+   rows.sort((x,y)=>{const a=EL[+x.dataset.z-1], b=EL[+y.dataset.z-1], va=f(a), vb=f(b);
+     if(va==null&&vb==null) return a.E-b.E; if(va==null) return 1; if(vb==null) return -1; return sd*cmp(va,vb)||a.E-b.E;});
+   rows.forEach(r=>tbody.appendChild(r));
+   th.forEach((h,i)=>{if(i===sc) h.setAttribute('aria-sort',sd>0?'ascending':'descending'); else h.removeAttribute('aria-sort');});
+ }
+ th[0].setAttribute('aria-sort','ascending');}
+tbody.addEventListener('keydown',ev=>{const tr=ev.target.closest('tr'); if(!tr) return; if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); pickRow(tr);} else if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){const n=ev.key==='ArrowDown'?tr.nextElementSibling:tr.previousElementSibling; if(n){ev.preventDefault(); tr.tabIndex=-1; n.tabIndex=0; n.focus();}}});
+function markRow(){const o=tbody.querySelector('tr.on'); if(o){o.classList.remove('on'); o.removeAttribute('aria-current');} tbody.querySelectorAll('tr[tabindex="0"]').forEach(r=>r.tabIndex=-1); const n=tbody.querySelector(`tr[data-z="${SEL.z}"]`); if(n){n.classList.add('on'); n.setAttribute('aria-current','true'); n.tabIndex=0;}}
+
+/* ================= CONTROLS ================= */
+const views=document.getElementById('views'), propEl=document.getElementById('prop'), unitEl=document.getElementById('unit'), cmodeEl=document.getElementById('cmode'), layEl=document.getElementById('layout'), modeEl=document.getElementById('mode'), hint=document.getElementById('hint');
+let MODE='d3';
+function press(g,b){g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}
+function setView(v,animate=true){curView=v; press(views,views.querySelector(`[data-v="${v}"]`)); if(ok3d){showDecor(); fitCamera(v,animate);}}
+function setMode(m){
+  if(m==='d3'&&!ok3d) m='flat';
+  /* the flat view of "Metal, ametal" is the class table */
+  if(m==='flat'&&PROP==='cls') m='cls'; if(m==='cls'&&PROP!=='cls') m='flat';
+  MODE=m; app.dataset.mode=m; press(modeEl,modeEl.querySelector(`[data-m="${m==='cls'?'flat':m}"]`));
+  if(m==='flat'){renderFlat(); markFlat();}
+  document.getElementById('glay').hidden=document.getElementById('gview').hidden=m!=='d3';
+  syncProp();
+  hint.textContent=m==='cls'?'Klasik tablo dört bölüme ayrıldı; her element klasik grup ve periyot konumunda durur, periyotlar bölümler arasında aynı hizadadır. ← ve → tuşları bölüm sırasında ilerler.':m==='d3'?(PROP==='cls'?'Renk sınıfı gösterir; basamak yüksekliği metal karakterinin metallerden soy gazlara azalışını simgeler, ölçüm değildir. Çift çizgili çerçeveli karolar sınır durumudur. ← ve → tuşları bölüm sırasında ilerler.':PROP==='ph'?'Renk ve basamak yüksekliği yalnızca hâli ayırt eder (katı, sıvı, gaz); yükseklik bir ölçüm değildir. Taralı olanlar tahmindir. ← ve → tuşları bu gruplama sırasında ilerler.':PROP==='ea'?'Sütunlar yarı saydam 0 eV düzleminden başlar ve boyları değerle orantılıdır: pozitif değerler yukarı, kararlı eksi yüklü iyon oluşturmayanların negatif değerleri aşağı uzanır (bunlar kestirimdir, taralı). Kesikli düz karoların değeri yoktur. ← ve → tuşları elektron ilgisi sırasında ilerler.':PROP==='en'?'Sütun yüksekliği Pauling elektronegatifliğidir; kesikli düz karoların değeri yoktur. Sürükleyerek döndürün; ← ve → tuşları elektronegatiflik sırasında ilerler.':PROP==='r'?'Sütun yüksekliği tek bağ kovalent yarıçapıdır (pm); taralı sütunlar kuramsal hesaptır. Sürükleyerek döndürün; ← ve → tuşları yarıçap sırasında ilerler.':PROP==='mp'||PROP==='bp'?`Sütun yüksekliği 1 atm basınçtaki ${PROP==='mp'?'erime':'kaynama'} noktasıdır; sütunlar mutlak sıfırdan (0 K = −273 °C) başlar, erime ve kaynama aynı ölçektedir. Kesikli düz karoların değeri yoktur. ← ve → tuşları ${PROP==='mp'?'erime':'kaynama'} noktası sırasında ilerler.`:'Sürükleyerek döndürün, tekerlekle yakınlaştırın; ← ve → tuşları enerji sırasında ilerler.'):flatHint();
+  if(m==='d3') hint.textContent=hint.textContent.replace(/ilerler\./,'ilerler; ↑ ve ↓ komşu satıra geçer.');
+  if(colOn()&&CMODE==='cls') hint.textContent+=' Renkler metal sınıfını gösterir; açıklamada her sınıfın medyanı yazar (kuramsal Z ≥ 104 değerleri hariç; 5\'ten az değeri olan sınıf için gösterilmez).';
+  if(m==='flat'){fadeFlat(); if(!flatCentred||narrow()) requestAnimationFrame(centreFlat);}
+  if(m==='d3'){dirty=true; if(ok3d) resize();}
+  if(m==='cls') markCls();
+  if(SEL) renderPanel();
+}
+/* the colour selector applies where colour is free to carry something: the numeric 3D views and the flat table */
+const colOn=()=>(MODE==='flat'||MODE==='d3')&&PROP!=='ph'&&PROP!=='cls';
+/* class averages of the quantity on screen, from measured values only (theoretical and estimated values are left out) */
+function clsAvg(a){
+  /* median of every known value (estimates included: an unbound anion is surely below zero even if the number is rough); theoretical Z >= 104 left out */
+  const v=e=>e.pred?null:a==='ie'?e.ie:a==='en'?e.en:a==='ea'?e.ea:a==='r'?e.r:e[a];
+  const out={};
+  ['m','ml','nm','ng'].forEach(k=>{const xs=EL.filter(e=>e.cls===k).map(v).filter(x=>x!=null).sort((x,y)=>x-y), n=xs.length;
+    if(n<5){out[k]=`yetersiz veri (${n})`; return;} let m=n%2?xs[(n-1)/2]:(xs[n/2-1]+xs[n/2])/2; const C=(a==='mp'||a==='bp')&&UNIT==='C'; if(C) m-=273.15;
+    const d=a==='ie'||a==='en'||a==='ea'?2:0, t=m.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false}).replace('-','−');
+    out[k]=`medyan ${t}${a==='ie'||a==='ea'?' eV':a==='r'?' pm':a==='mp'||a==='bp'?(C?' °C':' K'):''}`;});
+  return out;
+}
+const QN={en:'Pauling elektronegatifliği',ea:'elektron ilgisi',r:'kovalent yarıçap',mp:'erime noktası',bp:'kaynama noktası'};
+const flatHint=()=>PROP==='ie'?'Hücrede sol üstte E, altta I₁ yazar. Kesikli satırlar element bulunmayan aralıklardır.'
+  :PROP==='ph'?'Elementler 25 °C ve 1 atm basınçtaki hâllerine göre gruplanmıştır; satırlar yalnızca yerleşim içindir. Taralı hücrelerin hâli tahmindir. ← ve → tuşları bu gruplama sırasında ilerler.'
+  :`Her satır bir ${QN[PROP]} aralığıdır; değer aşağıdan yukarıya artar ve hücrenin altında yazar.`+(PROP==='ea'?' “0 eV altı” satırındaki elementler kararlı eksi yüklü iyon oluşturmaz.':'')
+   +(['en','ea','mp','bp'].includes(PROP)?' Kesikli kenarlı hücrelerin değeri yoktur.':'')+' Taralı hücreler ölçüm değil, tahmin ya da hesaptır.'+` ← ve → tuşları ${QN[PROP]} sırasında ilerler.`;
+/* labels that depend on which quantity the 3D columns show */
+function syncProp(){
+  {const ps=document.getElementById('psel'); if(ps) ps.value=PROP;}
+  press(propEl,propEl.querySelector(`[data-p="${PROP}"]`));
+  const phOn=alt()==='ph';
+  document.querySelectorAll('.lgph').forEach(x=>x.hidden=!phOn); const cOn=colOn(), clOn=alt()==='cls'||(cOn&&CMODE==='cls'); document.getElementById('gcol').hidden=!cOn; press(cmodeEl,cmodeEl.querySelector(`[data-c="${CMODE}"]`));
+  document.querySelectorAll('.lgbk').forEach(x=>x.hidden=phOn||clOn); document.querySelectorAll('.lgcl').forEach(x=>x.hidden=!clOn); document.getElementById('lgbd').hidden=!clOn;
+  const av=clOn&&alt()!=='cls'?clsAvg(alt()):null; document.querySelectorAll('.legend .avg').forEach(x=>{x.textContent=av?av[x.dataset.k]:'';});
+  thrUI();
+  document.getElementById('gunit').hidden=!(alt()==='mp'||alt()==='bp'); press(unitEl,unitEl.querySelector(`[data-u="${UNIT}"]`));
+  document.getElementById('lladder').textContent={ie:'Enerji sırası',en:'Elektronegatiflik sırası',ea:'İlgi sırası',r:'Yarıçap sırası',mp:'Erime sırası',bp:'Kaynama sırası',ph:'Hâle göre gruplar',cls:'Sınıflara ayrılmış'}[PROP];
+  document.getElementById('lgnd').hidden=!['en','ea','mp','bp'].includes(alt()); document.getElementById('lgpr').hidden=false; document.getElementById('lgprt').textContent='Ölçüm değil (tahmin ya da hesap)'; document.getElementById('lgz').hidden=alt()!=='ea'||MODE!=='d3';
+  document.getElementById('crit').textContent=alt()==='cls'?(MODE==='cls'?'Sınıf tablosu: metaller, yarı metaller, ametaller, soy gazlar':'3D modelde ölçüt: metal, yarı metal, ametal ve soy gaz'):alt()==='ph'?'3D modelde ölçüt: oda sıcaklığındaki hâl (25 °C)':alt()==='ea'?'3D modelde ölçüt: elektron ilgisi (EA)':enOn()?'3D modelde ölçüt: Pauling elektronegatifliği (χ)':alt()==='r'?'3D modelde ölçüt: kovalent atom yarıçapı (r)':alt()==='mp'?`3D modelde ölçüt: erime noktası (${UNIT==='C'?'°C':'K'})`:alt()==='bp'?`3D modelde ölçüt: kaynama noktası (${UNIT==='C'?'°C':'K'})`:'Ölçüt: birinci iyonlaşma enerjisi (I₁)';
+  {const c=document.getElementById('crit'); if(MODE==='flat') c.textContent=c.textContent.replace('3D modelde ölçüt','Ölçüt'); flat.setAttribute('aria-label','Düz tablo, '+c.textContent.replace(/^Ölçüt: /,''));}
+  stage.setAttribute('aria-label',PROP==='cls'?'Metal, yarı metal, ametal ve soy gaz bölümleri, üç boyutlu model':PROP==='ph'?'Oda sıcaklığındaki hâl, üç boyutlu model':PROP==='ea'?'Elektron ilgisi, üç boyutlu model':PROP==='en'?'Pauling elektronegatifliği, üç boyutlu model':PROP==='r'?'Kovalent atom yarıçapı, üç boyutlu model':PROP==='mp'?'Erime noktası, üç boyutlu model':PROP==='bp'?'Kaynama noktası, üç boyutlu model':'Enerji sıralı periyodik tablo, üç boyutlu model');
+}
+function setProp(p,animate=true){
+  if(p===PROP) return; PROP=p;
+  if(ok3d){
+    const growing=grow&&!grow.done;
+    meshes.forEach(m=>{const u=m.userData; u.h0=m.scale.y; u.h=hOf(u.e); u.y0=m.position.y; u.y1=yOf(u.e); u.from=[m.position.x,m.position.z]; u.to=LAYOUT==='ladder'?lp(u):u.pc;});
+    if(!animate||reduce||MODE!=='d3'){meshes.forEach(m=>{const u=m.userData; m.position.x=u.to[0]; m.position.z=u.to[1]; m.position.y=u.y1; if(!growing) m.scale.y=Math.max(0.001,u.h);}); lay=null;
+      if(SEL){outline.position.copy(SEL.mesh.position); outline.scale.y=SEL.mesh.scale.y;}}
+    else lay={t0:performance.now(),to:LAYOUT,hgt:!growing};
+    buildLabels(); paint(); fitCamera(curView,animate);
+  }
+  setMode(MODE);
+}
+modeEl.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(b&&!b.disabled) setMode(b.dataset.m);});
+views.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(b) setView(b.dataset.v);});
+/* Celsius only relabels: heights stay on the kelvin scale, the ladder rows are recut in °C */
+function setUnit(u){
+  if(u===UNIT) return; UNIT=u;
+  if(ok3d&&(PROP==='mp'||PROP==='bp')){
+    meshes.forEach(m=>{const d=m.userData; d.from=[m.position.x,m.position.z]; d.to=LAYOUT==='ladder'?lp(d):d.pc;});
+    if(LAYOUT==='ladder'&&!reduce) lay={t0:performance.now(),to:LAYOUT};
+    else{meshes.forEach(m=>{m.position.x=m.userData.to[0]; m.position.z=m.userData.to[1];}); if(SEL) outline.position.copy(SEL.mesh.position);}
+    buildLabels(); paint(); fitCamera(curView,LAYOUT==='ladder');
+  }
+  const us=UNIT==='C'?'°C':'K'; document.querySelector('#thmp .sb').textContent=`Erime (${us})`; document.querySelector('#thbp .sb').textContent=`Kaynama (${us})`;
+  const tc=(e,k)=>e[k]==null?'—':UNIT==='C'?(e[k+'Est']?'≈ ':'')+cP(e,k):tS(e,k);
+  tbody.querySelectorAll('tr').forEach(tr=>{const e=EL[+tr.dataset.z-1]; tr.children[9].textContent=tc(e,'mp'); tr.children[10].textContent=tc(e,'bp');});
+  setMode(MODE);
+}
+function setColor(c){if(c===CMODE) return; CMODE=c; paint(); renderFlat(); markFlat(); setMode(MODE);}
+cmodeEl.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(b) setColor(b.dataset.c);});
+unitEl.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(b) setUnit(b.dataset.u);});
+propEl.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(b) {clearTimeout(demoT); setProp(b.dataset.p,true);}});
+const psel=document.getElementById('psel');
+psel.innerHTML=[...propEl.querySelectorAll('button')].map(b=>`<option value="${b.dataset.p}">${b.textContent}</option>`).join('');
+psel.addEventListener('change',()=>{clearTimeout(demoT); setProp(psel.value,true);});
+/* phone: the search field moves to the top of the page, above the controls */
+{const sh=document.querySelector('.shead'), side=document.getElementById('side'), work=document.getElementById('work'), mq=matchMedia('(max-width:900px)');
+ const place=()=>{if(mq.matches){if(sh.parentElement!==work) work.prepend(sh);} else if(sh.parentElement!==side) side.prepend(sh);};
+ mq.addEventListener('change',place); place();}
+layEl.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(!b||b.dataset.l===LAYOUT) return; clearTimeout(demoT); setLayout(b.dataset.l,true);});
+
+/* search: Turkish-aware folding so "Iridyum", "IYOT", "civa" and "cinko" all match */
+const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').trim();
+const ALIAS={1:'hydrogen',6:'carbon',7:'nitrojen nitrogen',8:'oxygen',11:'natriyum',19:'kalyum',55:'cesium caesium',74:'volfram wolfram',79:'gold',80:'merkür mercury',82:'kurşun lead'};
+EL.forEach(e=>{e.fname=fold(e.name); e.alias=(ALIAS[e.z]||'').split(' ').filter(Boolean).map(fold);});
+const q=document.getElementById('q'), qmsg=document.getElementById('qmsg'); let qt;
+function findEl(s){
+  const raw=s.split(' – ')[0].trim(); if(!raw) return null;
+  let m=raw.match(/^e\s*=?\s*(\d+)$/i); if(m){const n=+m[1]; return n>=1&&n<=118?SORTED[n-1]:null;}
+  m=raw.match(/^z\s*=?\s*(\d+)$/i); if(m){const n=+m[1]; return n>=1&&n<=118?EL[n-1]:null;}
+  const f=fold(raw);
+  return EL.find(e=>String(e.z)===raw)||EL.find(e=>e.sym.toLowerCase()===raw.toLowerCase())||EL.find(e=>e.fname===f)||(f.length>1?EL.find(e=>e.fname.startsWith(f)):null)||EL.find(e=>e.alias.includes(f))||(f.length>2?EL.find(e=>e.alias.some(a=>a.startsWith(f))):null)||null;
+}
+function goSearch(){if(!q.value.trim()) return; const e=findEl(q.value); clearTimeout(qt);
+  if(!e){qmsg.textContent='Eşleşen element bulunamadı.'; qt=setTimeout(()=>qmsg.textContent='',3000); return;}
+  qmsg.textContent=''; select(e); q.value='';}
+const qlist=document.getElementById('qlist'); let qOpts=[], qAct=-1;
+function cands(v){const raw=v.trim(); if(!raw) return []; const f=fold(raw), lo=raw.toLowerCase(), one=findEl(raw);
+  const r=EL.filter(e=>e!==one&&(e.sym.toLowerCase().startsWith(lo)||e.fname.startsWith(f)||e.alias.some(a=>a.startsWith(f))));
+  return (one?[one,...r]:r).slice(0,6);}
+function closeQ(){qlist.hidden=true; qOpts=[]; qAct=-1; q.setAttribute('aria-expanded','false'); q.removeAttribute('aria-activedescendant');}
+function drawQ(){qOpts=cands(q.value); qAct=-1; q.removeAttribute('aria-activedescendant');
+  qlist.innerHTML=qOpts.map((e,i)=>`<li role="option" id="qo${i}" data-z="${e.z}" aria-selected="false"><b${e.pred?' style="font-style:italic"':''}>${e.sym}</b>${e.name}<span>${evS(e)} eV</span></li>`).join('');
+  qlist.hidden=!qOpts.length; q.setAttribute('aria-expanded',String(qOpts.length>0));}
+function moveQ(d){if(!qOpts.length) return; qAct=(qAct+d+qOpts.length)%qOpts.length;
+  qlist.querySelectorAll('li').forEach((li,i)=>li.setAttribute('aria-selected',String(i===qAct))); q.setAttribute('aria-activedescendant','qo'+qAct);}
+function pickQ(e){clearTimeout(qt); qmsg.textContent=''; select(e); q.value=''; closeQ();}
+q.addEventListener('input',drawQ);
+q.addEventListener('blur',()=>setTimeout(closeQ,0));
+qlist.addEventListener('mousedown',ev=>{const li=ev.target.closest('li'); if(!li) return; ev.preventDefault(); pickQ(EL[+li.dataset.z-1]);});
+q.addEventListener('change',goSearch);
+q.addEventListener('keydown',ev=>{
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){if(qOpts.length){ev.preventDefault(); moveQ(ev.key==='ArrowDown'?1:-1);}}
+  else if(ev.key==='Escape'&&!qlist.hidden){ev.preventDefault(); ev.stopPropagation(); closeQ();}
+  else if(ev.key==='Enter'){ev.preventDefault(); if(qAct>=0) pickQ(qOpts[qAct]); else{goSearch(); closeQ();}}});
+new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+
+/* ================= EXTRAS SHEET (opened from the title bar) ================= */
+const SECS={about:{t:'Tablo hakkında',h:'hakkinda'},moves:{t:'Klasik tabloya göre başlıca yer değişiklikleri',h:'yer-degisiklikleri'},thr:{t:'Uygulama eşikleri',h:'esikler'},data:{t:'Tablo 1. Enerji sırasına göre elementler',h:'veri-tablosu'},refs:{t:'Kaynaklar ve notlar',h:'kaynaklar'}};
+const sheet=document.getElementById('sheet'), sbody=document.getElementById('sbody'), sheetTitle=document.getElementById('sheetTitle'), mitems=[...document.querySelectorAll('.mi')];
+const under=[document.getElementById('tools'),document.getElementById('view'),document.querySelector('.lgbar')];
+const keepTop={}; let curSec=null, opener=null;
+function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search);}catch(err){}}
+function openSheet(k,ref,focus=true){
+  if(curSec&&curSec!==k) keepTop[curSec]=sbody.scrollTop;
+  const was=!sheet.hidden; sheet.hidden=false; curSec=k;
+  under.forEach(el=>el.inert=true); document.documentElement.classList.add('lock');
+  Object.keys(SECS).forEach(s=>document.getElementById('pan-'+s).hidden=s!==k);
+  sheetTitle.textContent=SECS[k].t;
+  mitems.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.sec===k)));
+  sbody.scrollTop=keepTop[k]||0;
+  setHash(SECS[k].h);
+  if(ref){const li=document.getElementById('ref-'+ref); if(li){li.scrollIntoView({block:'center'}); li.classList.add('hl'); li.tabIndex=-1; li.focus({preventScroll:true}); setTimeout(()=>li.classList.remove('hl'),1800);}}
+  else if(focus) sheetTitle.focus({preventScroll:true});
+  if(!was) tip.hidden=ftip.hidden=true;
+}
+function closeSheet(restore=true){
+  if(sheet.hidden) return;
+  keepTop[curSec]=sbody.scrollTop;
+  sheet.hidden=true; curSec=null;
+  under.forEach(el=>el.inert=false); document.documentElement.classList.remove('lock');
+  mitems.forEach(b=>b.setAttribute('aria-expanded','false'));
+  setHash('');
+  if(restore&&opener&&document.contains(opener)) opener.focus({preventScroll:true});
+}
+mitems.forEach(b=>b.addEventListener('click',()=>{ if(curSec===b.dataset.sec) closeSheet(); else{opener=b; openSheet(b.dataset.sec);} }));
+document.getElementById('sheetX').addEventListener('click',()=>closeSheet());
+document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&!sheet.hidden){ev.preventDefault(); closeSheet();} });
+document.addEventListener('click',ev=>{
+  const c=ev.target.closest('.cite'); if(c){if(!opener||sheet.hidden) opener=c; openSheet('refs',c.dataset.ref); return;}
+  const l=ev.target.closest('.lnk[data-sec]'); if(l){opener=l; openSheet(l.dataset.sec);}
+});
+/* a section can be linked directly, e.g. …#kaynaklar */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)), k=Object.keys(SECS).find(s=>SECS[s].h===h); if(k) openSheet(k,null,false);}
+addEventListener('hashchange',fromHash);
+/* phone: the sheet starts right under the sticky title bar */
+const hdr=document.getElementById('hdr');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px')).observe(hdr);
+
+/* ================= BOOT ================= */
+readColors(); renderFlat();
+if(window.THREE){
+  try{build(); wirePicking();}
+  catch(err){ok3d=false; stage.insertAdjacentHTML('beforeend','<p class="msg">Üç boyutlu model bu tarayıcıda görüntülenemedi (WebGL gereklidir).</p>');}
+} else stage.insertAdjacentHTML('beforeend','<p class="msg">Üç boyutlu model kütüphanesi yüklenemedi.</p>');
+if(!ok3d){const b=modeEl.querySelector('[data-m="d3"]'); b.disabled=true; b.title='Üç boyutlu model bu tarayıcıda kullanılamıyor';}
+setMode(ok3d&&!matchMedia('(max-width:900px)').matches?'d3':'flat');
+theme(); setThreshold(null,-1); select(EL[0]); booted=true;
+fromHash();
+if(document.fonts) document.fonts.ready.then(()=>{if(ok3d) theme();});
+}
+</script>
+</body>
+</html>
